@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,12 +9,14 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
     <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script src="../js/config.js"></script>
     <script>
-        (function(){
-            emailjs.init("2yNyLdy_I-CRP_Xb4"); // Remplacez par votre ID d'utilisateur
+        (function () {
+            emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
         })();
     </script>
 </head>
+
 <body>
 
     <!-- Header Section with Bootstrap Navbar -->
@@ -25,7 +28,8 @@
                     <a class="navbar-brand" href="../index.html">
                         <i class="fas fa-code me-2"></i>Portfolio
                     </a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
                     <div class="collapse navbar-collapse" id="navbarNav">
@@ -119,7 +123,8 @@
                         <div class="mb-3">
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-comment"></i></span>
-                                <textarea id="message" class="form-control" placeholder="Votre message..." rows="5" required></textarea>
+                                <textarea id="message" class="form-control" placeholder="Votre message..." rows="5"
+                                    required></textarea>
                             </div>
                         </div>
                         <button type="submit" class="btn btn-primary w-100">
@@ -137,11 +142,11 @@
     <script>
         function sendMail(event) {
             event.preventDefault();
-        
+
             const formData = {
-                service_id: "service_hx36u5b", // Remplacez par l'ID de service correct
-                template_id: "template_2i1dguh", // Votre ID de template
-                user_id: "2yNyLdy_I-CRP_Xb4", // Remplacez par votre ID d'utilisateur
+                service_id: EMAILJS_CONFIG.SERVICE_ID,
+                template_id: EMAILJS_CONFIG.TEMPLATE_ID,
+                user_id: EMAILJS_CONFIG.PUBLIC_KEY,
                 template_params: {
                     prenom: document.getElementById('prenom').value,
                     email: document.getElementById('email').value,
@@ -149,7 +154,7 @@
                     message: document.getElementById('message').value,
                 }
             };
-        
+
             fetch("https://api.emailjs.com/api/v1.0/email/send", {
                 method: "POST",
                 headers: {
@@ -157,23 +162,24 @@
                 },
                 body: JSON.stringify(formData),
             })
-            .then(response => {
-                if (!response.ok) {
-                    return response.text().then(text => { throw new Error(text); });
-                }
-                return response.text(); // Changez ceci pour retourner le texte brut
-            })
-            .then(data => {
-                console.log("Message envoyé avec succès!", data);
-                alert("Message envoyé avec succès !");
-                document.getElementById("contactForm").reset(); // Réinitialiser le formulaire
-            })
-            .catch(error => {
-                console.error("Erreur lors de l'envoi du message:", error);
-                alert("Erreur lors de l'envoi du message. Veuillez réessayer plus tard.");
-            });
+                .then(response => {
+                    if (!response.ok) {
+                        return response.text().then(text => { throw new Error(text); });
+                    }
+                    return response.text(); // Changez ceci pour retourner le texte brut
+                })
+                .then(data => {
+                    console.log("Message envoyé avec succès!", data);
+                    alert("Message envoyé avec succès !");
+                    document.getElementById("contactForm").reset(); // Réinitialiser le formulaire
+                })
+                .catch(error => {
+                    console.error("Erreur lors de l'envoi du message:", error);
+                    alert("Erreur lors de l'envoi du message. Veuillez réessayer plus tard.");
+                });
         }
     </script>
 
 </body>
+
 </html>
