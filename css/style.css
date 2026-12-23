@@ -196,6 +196,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .group+.lead{margin-top:.4rem}
 .feature+.feature{margin-top:4.5rem}
 .team{display:inline-block;margin-top:.6rem!important;padding:.1rem .7rem;border-radius:4px;background:var(--sun);color:var(--night);font-size:.92rem;font-weight:500}
+.role-in strong{display:block;font-weight:600}
 .asked{margin-top:1rem!important;font-weight:500}
 .asked+.chips{margin-top:.5rem}
 .asked+.reply{margin-top:.5rem}
