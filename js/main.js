@@ -622,8 +622,11 @@ $('#form').addEventListener('submit', async (e) => {
   const status = $('#status');
   const data = new FormData(form);
   data.append('access_key', FORM_KEY);
-  data.append('from_name', 'Portfolio');
-  if (!data.get('subject').trim()) data.set('subject', 'Message from my portfolio');
+  /* The inbox shows who wrote and why, before the email is opened */
+  const subject = data.get('subject').trim() || 'Contact';
+  data.set('subject', `Portfolio : ${subject} (${data.get('name').trim()})`);
+  data.append('from_name', 'Portfolio Iheb Zaidi');
+  data.append('Langue du visiteur', { en: 'Anglais', fr: 'Français', ar: 'Arabe' }[lang]);
   button.disabled = true;
   status.textContent = UI[lang].sending;
   try {
