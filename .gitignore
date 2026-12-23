@@ -1,6 +1,4 @@
-# Secrets
-js/config.js
-
-# OS specific
+.vercel
 Thumbs.db
 Desktop.ini
+.DS_Store

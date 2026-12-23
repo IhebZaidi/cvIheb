@@ -1,349 +1,280 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iheb Zaidi - Portfolio</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <meta name="description" content="Portfolio de Iheb Zaidi - Ingénieur en Informatique">
-    <meta name="keywords" content="Iheb Zaidi, ingénieur en informatique, portfolio, Tunisia">
-    <!-- Ajoutez Font Awesome pour de meilleurs icônes -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="js/main.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iheb Zaidi, Software Data Engineer</title>
+  <meta name="description" content="Software Data Engineer in Tunisia. I build AI and data applications end to end: Python APIs, RAG systems, web interfaces, Docker and Kubernetes.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Iheb Zaidi, Software Data Engineer">
+  <meta property="og:description" content="Software Data Engineer in Tunisia. I build AI and data applications end to end: Python APIs, RAG systems, web interfaces, Docker and Kubernetes.">
+  <meta property="og:url" content="https://cv-iheb-zaidi.vercel.app/">
+  <meta property="og:image" content="https://cv-iheb-zaidi.vercel.app/assets/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://cv-iheb-zaidi.vercel.app/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="js/translations.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-    <!-- Header Section -->
-    <header class="bg-primary text-white text-center py-4">
-        <div class="container">
-            <h1>Iheb Zaidi</h1>
-            <p class="lead">Ingénieur en Informatique</p>
-        </div>
-    </header>
-
-    <!-- Navigation Section -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">
-                <i class="fas fa-code me-2"></i>Portfolio
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="index.html">
-                            <i class="fas fa-home me-1"></i>Accueil
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="pages/about.html">
-                            <i class="fas fa-user me-1"></i>À propos
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="pages/projetsacademique.html">
-                            <i class="fas fa-project-diagram me-1"></i>Projets
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="pages/certificats.html">
-                            <i class="fas fa-certificate me-1"></i>Certifications
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="pages/contact.html">
-                            <i class="fas fa-envelope me-1"></i>Contact
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Iheb Zaidi</a>
+    <nav class="menu" aria-label="Main">
+      <a href="#experience" data-i="n1">Experience</a>
+      <a href="#projects" data-i="n2">Projects</a>
+      <a href="#skills" data-i="n3">Skills</a>
+      <a href="#contact" data-i="n4">Contact</a>
     </nav>
-
-    <!-- Main Content -->
-    <div class="container my-5">
-        <div class="row">
-            <div class="col-md-4 text-center">
-                <img src="image/PIC.jpg" class="img-fluid rounded-circle mb-3 photoprofile" alt="Photo de profil">
-            </div>
-            <div class="col-md-8">
-                <h3>Iheb Zaidi</h3>
-                <hr>
-                <p>Ingénieur en informatique passionné par les nouvelles technologies, spécialisé dans le développement d’applications
-                    intelligentes, le Machine Learning et les systèmes de recherche augmentée (RAG). Je dispose d’une solide expérience
-                    en développement backend (FastAPI, Python), frontend (Angular), traitement de données, Machine Learning, et en
-                    déploiement d’applications distribuées avec Docker et Kubernetes. Je recherche une opportunité pour mettre en pratique
-                    mes compétences dans des projets innovants et à forte valeur ajoutée</p>
-                <a href="https://www.linkedin.com/in/iheb-zaidi-345a0a18b" target="_blank" class="btn btn-primary">Mon LinkedIn</a>
-            </div>
-        </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-lang="fr" lang="fr" aria-pressed="false" aria-label="Français">FR</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false" aria-label="العربية">ع</button>
     </div>
+  </div>
+</header>
 
-    <!-- Skills Section -->
-    <div class="container my-5">
-        <h2 class="text-center mb-4">Compétences</h2>
-        <div class="row">
-            <div class="col-md-6 mb-4">
-                <h4><i class="fas fa-code"></i> Langages de programmation</h4>
-                <div class="skill-item">
-                    <span>
-                        <i class="fab fa-python skill-icon"></i>
-                        Python
-                    </span>
-                    <div class="progress">
-                        <div class="progress-bar python" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>
-                        <i class="fab fa-java skill-icon"></i>
-                        Java
-                    </span>
-                    <div class="progress">
-                        <div class="progress-bar java" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>
-                        <i class="fas fa-code skill-icon"></i>
-                        C++
-                    </span>
-                    <div class="progress">
-                        <div class="progress-bar cpp" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>
-                        <i class="fas fa-code skill-icon"></i>
-                        C
-                    </span>
-                    <div class="progress">
-                        <div class="progress-bar c" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>
-                        <i class="fab fa-js skill-icon"></i>
-                        JavaScript
-                    </span>
-                    <div class="progress">
-                        <div class="progress-bar javascript" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 mb-4">
-                <h4><i class="fas fa-laptop-code"></i> Développement web</h4>
-                <div class="skill-item">
-                    <span>Angular</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>REST API</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>FastAPI</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>Symfony</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>SpringBoot</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 mb-4">
-                <h4><i class="fas fa-database"></i> Base de données</h4>
-                <div class="skill-item">
-                    <span>MySQL</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>MongoDB</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>SQL</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>NoSQL</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 mb-4">
-                <h4><i class="fas fa-code-branch"></i> Gestion de version et Conteneurisation</h4>
-                <div class="skill-item">
-                    <span>Git</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>GitHub</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>Docker</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 mb-4">
-                <h4><i class="fas fa-chart-bar"></i> Data Mining et Analyse</h4>
-                <div class="skill-item">
-                    <span>Data Mining</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 mb-4">
-                <h4><i class="fas fa-chart-line"></i> Visualisation de données</h4>
-                <div class="skill-item">
-                    <span>Power BI</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>Visualisation de données</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 mb-4">
-                <h4><i class="fas fa-hdd"></i> Big Data</h4>
-                <div class="skill-item">
-                    <span>Hadoop</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>Spark</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 mb-4">
-                <h4><i class="fas fa-network-wired"></i> Réseaux</h4>
-                <div class="skill-item">
-                    <span>Services des réseaux (Packet Tracer)</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 mb-4">
-                <h4><i class="fas fa-brain"></i> Modélisation et analyse</h4>
-                <div class="skill-item">
-                    <span>Machine Learning</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>Conception et implémentation d’un système de Recherche Augmentée par Génération (RAG) multimodal (texte, audio, image, vidéo)</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>Déploiement de LLMs (Llama2, Mistral, Gemma, Qwen2 via Ollama et Hugging Face) avec LangChain et ChromaDB</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>Prévision de Séries Temporelles (LSTM, ARIMA, SARIMA, Holt-Winters)</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>Audio : Whisper. Image : BLIP + Tesseract. Vidéo : LLaVA. Génération d’images : Stable Diffusion</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>Infrastructure : Docker, Azurite Blob Storage. Monitoring : Prometheus, Grafana, Jaeger</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 60%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <span>CI/CD : Git, GitHub</span>
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-            </div>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="intro">
+        <h1 id="name" data-i="h1">Iheb Zaidi</h1>
+        <p class="role" data-i="role">Software Data Engineer</p>
+        <p class="about" data-i="about">I turn documents, recordings and raw data into applications people can question. I work on the whole chain: the Python API, the AI models, the web interface and the deployment on Kubernetes.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:iheb.zaidi.med@gmail.com" data-i="mail">Email me</a>
+          <a class="btn chat" data-wa href="https://wa.me/21652107756" data-i="wa">Chat on WhatsApp</a>
         </div>
+        <div class="actions second">
+          <a class="ltr" href="tel:+21652107756">+216 52 107 756</a>
+          <a href="https://www.linkedin.com/in/iheb-zaidi-345a0a18b/">LinkedIn</a>
+          <a href="https://github.com/IhebZaidi">GitHub</a>
+        </div>
+      </div>
+      <div class="portrait"><img src="assets/iheb-zaidi.jpg" width="400" height="400" alt="Iheb Zaidi"></div>
     </div>
+  </section>
 
-    <!-- Projets Récents -->
-    <div class="container my-5">
-        <h2 class="text-center mb-4">Projets Récents</h2>
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">PIDEV: Web et Desktop</h5>
-                        <p class="card-text">Application de gestion avec Java/JavaFX et Symfony</p>
-                        <a href="pages/projetsacademique.html" class="btn btn-primary">En savoir plus</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <section class="flow">
+    <div class="wrap">
+      <h2 data-i="f.t">Ask a question, get an answer from your own files</h2>
+      <p data-i="f.d">This is the system I built for my final-year project at Elyadata. It reads text, audio, images and video, then answers from what it found.</p>
+      <div id="pipeline"></div>
+      <button type="button" class="quiet" id="pause" hidden></button>
+      <div class="ask" id="ask" hidden>
+        <h3 data-i="a.t">Try it with questions about me</h3>
+        <p data-i="a.d">I wrote these answers in advance, from my CV.</p>
+        <div class="questions" id="questions"></div>
+        <div class="answer" id="answer" aria-live="polite"></div>
+      </div>
     </div>
+  </section>
 
-    <!-- Footer Section -->
-    <footer class="bg-dark text-white text-center py-4">
-        <div class="container">
-            <p>Téléphone: +216 52107756</p>
-            <p>Email: iheb.zaidi.med@gmail.com</p>
+  <section class="section wrap" id="experience">
+    <h2 data-i="e.t">Studies and work, side by side</h2>
+    <p class="lead" data-i="e.d">I worked in companies during my studies, and joined Elyadata full time in November 2025. Open a line for the details.</p>
+    <ul class="legend">
+      <li class="now" data-i="l1">Current job</li>
+      <li class="intern" data-i="l2">Internships</li>
+      <li class="study" data-i="l3">Studies</li>
+    </ul>
+    <div class="time" id="time">
+      <div class="axis" aria-hidden="true"><div class="scale"></div></div>
+      <details class="row now" open>
+        <summary>
+          <div><h3 data-i="x0.t">Software Data Engineer</h3><span class="meta" data-i="x0.m">Elyadata, Nov. 2025 – present</span></div>
+          <div class="track" aria-hidden="true"><i data-live style="--s:2025.83;--k:0"></i></div>
+        </summary>
+        <ul>
+          <li data-i="x0.0">Full-stack applications with Python, FastAPI, Angular and Next.js</li>
+          <li data-i="x0.1">RAG systems: embedding pipelines, vector databases and LLMs through LangChain</li>
+          <li data-i="x0.2">Docker, Kubernetes with Helm, CI/CD, and monitoring with Prometheus and Grafana</li>
+          <li data-i="x0.3">Code reviews and Scrum planning in Jira</li>
+        </ul>
+      </details>
+      <details class="row intern">
+        <summary>
+          <div><h3 data-i="x1.t">Final-year internship: multimodal RAG</h3><span class="meta" data-i="x1.m">Elyadata, Feb. – Jul. 2025</span></div>
+          <div class="track" aria-hidden="true"><i style="--s:2025.08;--e:2025.58;--k:1"></i></div>
+        </summary>
+        <ul>
+          <li data-i="x1.0">Question answering over text, audio, images and video</li>
+          <li data-i="x1.1">Llama 2, Mistral, Gemma and Qwen2 deployed with Ollama and Hugging Face</li>
+          <li data-i="x1.2">Whisper for audio, BLIP and Tesseract for images, LLaVA for video</li>
+          <li data-i="x1.3">FastAPI and Angular, with Prometheus, Grafana and Jaeger for monitoring</li>
+        </ul>
+      </details>
+      <details class="row intern">
+        <summary>
+          <div><h3 data-i="x2.t">Machine learning internship: sales forecasting</h3><span class="meta" data-i="x2.m">Elyadata, Jun. – Aug. 2024</span></div>
+          <div class="track" aria-hidden="true"><i style="--s:2024.42;--e:2024.67;--k:2"></i></div>
+        </summary>
+        <ul>
+          <li data-i="x2.0">LSTM, Random Forest, LightGBM and XGBoost models on time series</li>
+          <li data-i="x2.1">FastAPI backend, web interface and Docker deployment</li>
+        </ul>
+      </details>
+      <details class="row intern">
+        <summary>
+          <div><h3 data-i="x3.t">Software and data internship</h3><span class="meta" data-i="x3.m">Tunisian Internet Agency (ATI), Jul. – Aug. 2023</span></div>
+          <div class="track" aria-hidden="true"><i style="--s:2023.5;--e:2023.67;--k:3"></i></div>
+        </summary>
+        <ul>
+          <li data-i="x3.0">Rebuilt the administration area of the national registry, used by registrars</li>
+          <li data-i="x3.1">MySQL and PHP, deployed on CentOS 7 with an SSL certificate</li>
+        </ul>
+      </details>
+      <details class="row intern">
+        <summary>
+          <div><h3 data-i="x4.t">Software and data internship: real-time monitoring</h3><span class="meta" data-i="x4.m">Elyadata, Jan. – Jun. 2022</span></div>
+          <div class="track" aria-hidden="true"><i style="--s:2022.0;--e:2022.5;--k:4"></i></div>
+        </summary>
+        <ul>
+          <li data-i="x4.0">Live monitoring for an audio annotation application</li>
+          <li data-i="x4.1">Kafka and Spark Streaming, Python API, Angular interface, Docker</li>
+        </ul>
+      </details>
+      <details class="row intern">
+        <summary>
+          <div><h3 data-i="x5.t">Software and data internship</h3><span class="meta" data-i="x5.m">Elyadata, Jun. – Aug. 2021</span></div>
+          <div class="track" aria-hidden="true"><i style="--s:2021.42;--e:2021.67;--k:5"></i></div>
+        </summary>
+        <ul>
+          <li data-i="x5.0">REST APIs with FastAPI and MySQL databases</li>
+        </ul>
+      </details>
+      <details class="row study">
+        <summary>
+          <div><h3 data-i="x6.t">Engineering degree in computer science</h3><span class="meta" data-i="x6.m">ESPRIT, Tunis, 2022 – 2025</span></div>
+          <div class="track" aria-hidden="true"><i style="--s:2022.67;--e:2025.58;--k:6"></i></div>
+        </summary>
+        <ul>
+          <li data-i="x6.0">Specialised in software engineering</li>
+        </ul>
+      </details>
+      <details class="row study">
+        <summary>
+          <div><h3 data-i="x7.t">Bachelor’s degree in computer science</h3><span class="meta" data-i="x7.m">École Centrale, Tunis, 2019 – 2022</span></div>
+          <div class="track" aria-hidden="true"><i style="--s:2019.67;--e:2022.5;--k:7"></i></div>
+        </summary>
+        <ul>
+          <li data-i="x7.0">Big data and data analysis, at the private school of computer science and telecommunications</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="section wrap" id="projects">
+    <h2 data-i="p.t">Projects</h2>
+    <div class="feature">
+      <div>
+        <h3 data-i="m.t">Data Masker</h3>
+        <p data-i="m.d">An open-source tool that removes personal data from a file before you share it. It runs entirely on your computer, and the same detail always gets the same label.</p>
+        <p class="made"><bdi>Python, spaCy, Docker, GitHub Actions</bdi></p>
+        <p class="links"><a href="https://github.com/IhebZaidi/masque-donnees" data-i="code">View the code on GitHub</a></p>
+      </div>
+      <div class="sheet" id="mask">
+        <table>
+          <tr><th scope="row" data-i="m.n">Name</th><td><bdi>Alice Exemple</bdi></td></tr>
+          <tr><th scope="row" data-i="m.e">Email</th><td><span class="pii" style="--n:0"><span class="ltr">alice@example.com</span><b class="ltr">[EMAIL_1]</b></span></td></tr>
+          <tr><th scope="row" data-i="m.p">Phone</th><td><span class="pii" style="--n:1"><span class="ltr">06 39 98 12 34</span><b class="ltr">[TELEPHONE_1]</b></span></td></tr>
+          <tr><th scope="row">IBAN</th><td><span class="pii" style="--n:2"><span class="ltr">FR76 3000 6000 0112 3456 7890 189</span><b class="ltr">[IBAN_1]</b></span></td></tr>
+        </table>
+        <button type="button" class="quiet" id="mask-btn" hidden></button>
+      </div>
+    </div>
+    <div class="projects">
+      <article class="project">
+        <h3 data-i="p1.t">Questions about a CV</h3>
+        <div><p data-i="p1.d">Upload a CV in PDF or DOCX, ask a question, and get an answer drawn from the document.</p><p class="made"><bdi>FastAPI, Angular, FAISS, Phi-3.5, Docker</bdi></p>
+          <p class="links"><a href="https://github.com/IhebZaidi/RAG" data-i="code">View the code on GitHub</a></p>
         </div>
-    </footer>
+      </article>
+      <article class="project">
+        <h3 data-i="p2.t">Sales forecasting</h3>
+        <div><p data-i="p2.d">Trains four forecasting models on a sales file and compares their results.</p><p class="made"><bdi>FastAPI, LSTM, Random Forest, XGBoost, LightGBM</bdi></p>
+          <p class="links"><a href="https://github.com/IhebZaidi/ProjetSatge" data-i="code">View the code on GitHub</a></p>
+        </div>
+      </article>
+      <article class="project">
+        <h3 data-i="p3.t">Automated dependency updates</h3>
+        <div><p data-i="p3.d">Shows how Renovate keeps the libraries of an API and its database up to date.</p><p class="made"><bdi>FastAPI, PostgreSQL, Renovate, Docker</bdi></p>
+          <p class="links"><a href="https://github.com/IhebZaidi/demo-renovate" data-i="code">View the code on GitHub</a></p>
+        </div>
+      </article>
+      <article class="project">
+        <h3 data-i="p4.t">Internship management, ESPRIT</h3>
+        <div><p data-i="p4.d">Microservices web application with a hexagonal architecture, sign-in through Keycloak and file storage in MinIO.</p><p class="made"><bdi>Spring Boot, Angular, Kubernetes, Helm, Keycloak, MinIO</bdi></p>
+        </div>
+      </article>
+      <article class="project">
+        <h3 data-i="p5.t">Trocit, ESPRIT</h3>
+        <div><p data-i="p5.d">Desktop and mobile application for communities, clubs and reviews, built by a team of six.</p><p class="made"><bdi>Java, JavaFX, Symfony, Codename One</bdi></p>
+        </div>
+      </article>
+    </div>
+  </section>
 
-    <!-- Bootstrap Bundle JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <section class="section wrap" id="skills">
+    <h2 data-i="k.t">Skills</h2>
+    <dl class="skills">
+      <div><dt data-i="s0">AI and machine learning</dt><dd><bdi>RAG, embeddings, LangChain, Scikit-learn, LSTM, XGBoost, ARIMA</bdi></dd></div>
+      <div><dt data-i="s1">Data</dt><dd><bdi>Spark, Kafka, Hadoop, Pandas</bdi></dd></div>
+      <div><dt data-i="s2">Backend</dt><dd><bdi>Python, FastAPI, Java, Spring Boot, PHP, Symfony</bdi></dd></div>
+      <div><dt data-i="s3">Frontend</dt><dd><bdi>Angular, Next.js, JavaScript, HTML, CSS</bdi></dd></div>
+      <div><dt data-i="s4">Databases</dt><dd><bdi>PostgreSQL, MySQL, MongoDB, ChromaDB, MinIO</bdi></dd></div>
+      <div><dt data-i="s5">Deployment</dt><dd><bdi>Docker, Kubernetes, Helm, Jenkins, Linux, AWS</bdi></dd></div>
+      <div><dt data-i="s6">Monitoring</dt><dd><bdi>Prometheus, Grafana, Jaeger</bdi></dd></div>
+      <div><dt data-i="s7">Spoken languages</dt><dd data-i="s7v">Arabic (native), French (fluent), English (professional)</dd></div>
+    </dl>
+  </section>
 
-    <script>
-        fetch('/components/navbar.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('navbar-placeholder').innerHTML = data;
-            });
-    </script>
+  <section class="section wrap" id="certificates">
+    <h2 data-i="c.t">Certificates</h2>
+    <ul class="certs">
+      <li><a href="https://www.coursera.org/account/accomplishments/records/JL97PDSRE7SX">AWS Cloud Practitioner Essentials</a>, 2021</li>
+      <li><a href="https://www.coursera.org/account/accomplishments/verify/Y97PTT4BNM5G">Google Cloud Product Fundamentals</a>, 2021</li>
+      <li><a href="https://certificate.bcdiploma.com/check/0EF33599625152C7988385CB6A7FFDD9BCADFA880A79AE5E25393884EB184A15QXVWdWJVdm5ZZDB3YU4rNkZuZnRaTU1kWFQxcGN3SGh2dkY2Ly85NU9iQ05SUTNN">Honoris 21st Century Skills</a>, 2021</li>
+      <li data-i="c4">British Council Aptis, English, 2021</li>
+      <li data-i="c5">Certificat Voltaire, French, 2021</li>
+    </ul>
+  </section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reach">
+    <div>
+    <h2 data-i="q.t">Hiring, or have a data project to discuss?</h2>
+    <p data-i="q.d">Write to me in English, French or Arabic.</p>
+    <a class="mail ltr" href="mailto:iheb.zaidi.med@gmail.com">iheb.zaidi.med@gmail.com</a>
+    <div class="links">
+      <a class="btn sun" data-wa href="https://wa.me/21652107756" data-i="wa">Chat on WhatsApp</a>
+      <button type="button" class="quiet" id="copy" hidden></button>
+      <a class="ltr" href="tel:+21652107756">+216 52 107 756</a>
+      <a href="https://www.linkedin.com/in/iheb-zaidi-345a0a18b/">LinkedIn</a>
+      <a href="https://github.com/IhebZaidi">GitHub</a>
+    </div>
+    </div>
+    <form id="form">
+      <label><span data-i="o.n">Your name</span><input name="prenom" autocomplete="name" required></label>
+      <label><span data-i="o.e">Your email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label><span data-i="o.s">Subject</span><input name="sujet"></label>
+      <label><span data-i="o.m">Message</span><textarea name="message" rows="5" required></textarea></label>
+      <button class="btn sun" type="submit" data-i="o.b">Send the message</button>
+      <p id="status" role="status"></p>
+    </form>
+    </div>
+    <footer data-i="foot">Iheb Zaidi, Tunisia</footer>
+  </div>
+</section>
+
+<a class="bubble" id="bubble" data-wa href="https://wa.me/21652107756" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M8 10.5h8M8 14h5"/></svg>
+  <span>WhatsApp</span>
+</a>
 </body>
 </html>
