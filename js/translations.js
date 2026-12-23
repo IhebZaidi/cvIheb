@@ -73,10 +73,25 @@ const TEXT = {
     "r.3": "2020 – 2022 : assistante dans une entreprise de logistique. Nettoyage des données de stock avec Python.",
     "r.4": "Master en statistiques, 2020.",
     "r.5": "Langues : français, anglais et espagnol.",
+    "mm.n": "Exemple avec des fichiers fictifs et des réponses préparées. Choisissez un fichier.",
+    "mm.t": "RAG multimodal",
+    "mm.d": "Répond à des questions à partir de textes, d’audio, d’images et de vidéos. Mon projet de fin d’études chez Elyadata, en 2025.",
+    "sh.n": "Enregistrements de la vraie application, avec des données de test.",
+    "sh.t": "Boutique en ligne internationale",
+    "sh.d": "Une boutique complète en 10 langues : paiement par carte ou en espèces, livraisons suivies sur une carte, assistant IA pour les clients et administration sécurisée.",
+    "tv.n": "Exemple simplifié, dessiné pour cette page. Aucune course n’est réservée.",
+    "team": "Projet d’équipe",
+    "tv.t": "Travioo, réservation de chauffeurs",
+    "tv.d": "Application mobile pour les clients, les chauffeurs et l’administration. Le prix est connu avant la course, et le client suit le chauffeur en direct sur la carte.",
+    "rg.n": "Exemple simplifié. Rien n’est vraiment réservé.",
+    "rg.s": "1. Choisissez un service",
+    "rg.h": "2. Choisissez une heure",
+    "rg.t": "Re-Glow, salon de coiffure et spa",
+    "rg.d": "Les clients réservent en ligne, cumulent des points de fidélité et achètent des produits. Le salon gère ses rendez-vous, services, employés et statistiques.",
     "gi.t": "Pendant mes stages",
     "gi.d": "Cinq stages dans deux organismes, de 2021 à 2025.",
-    "gp.t": "Projets personnels",
-    "gp.d": "Réalisés sur mon temps libre, avec un code public.",
+    "gp.t": "Projets personnels et en équipe",
+    "gp.d": "Réalisés seul ou avec d’autres développeurs. Essayez les exemples ci-dessous.",
     "ga.t": "Projets académiques",
     "ga.d": "Projets d’équipe pendant mes études d’ingénieur à ESPRIT.",
     "skip": "Aller au contenu",
@@ -197,10 +212,25 @@ const TEXT = {
     "r.3": "2020 – 2022: مساعدة في شركة لوجستية. نظفت بيانات المخزون باستعمال Python.",
     "r.4": "ماجستير في الإحصاء، 2020.",
     "r.5": "اللغات: الفرنسية والإنجليزية والإسبانية.",
+    "mm.n": "مثال بملفات خيالية وإجابات معدّة مسبقا. اختر ملفا.",
+    "mm.t": "نظام RAG متعدد الوسائط",
+    "mm.d": "يجيب عن الأسئلة انطلاقا من النصوص والصوت والصور والفيديو. مشروع ختم دراستي لدى Elyadata سنة 2025.",
+    "sh.n": "تسجيلات من التطبيق الحقيقي ببيانات تجريبية.",
+    "sh.t": "متجر إلكتروني دولي",
+    "sh.d": "متجر متكامل بعشر لغات: الدفع بالبطاقة أو نقدا، وتتبع التوصيل على الخريطة، ومساعد ذكي للعملاء، وفضاء إدارة مؤمّن.",
+    "tv.n": "مثال مبسط رُسم لهذه الصفحة. لا يُحجز أي مشوار.",
+    "team": "مشروع جماعي",
+    "tv.t": "Travioo، حجز سائق خاص",
+    "tv.d": "تطبيق جوال للعملاء والسائقين والإدارة. السعر معروف قبل الرحلة، ويتابع العميل السائق مباشرة على الخريطة.",
+    "rg.n": "مثال مبسط. لا يتم أي حجز فعلي.",
+    "rg.s": "1. اختر خدمة",
+    "rg.h": "2. اختر وقتا",
+    "rg.t": "Re-Glow، صالون حلاقة وسبا",
+    "rg.d": "يحجز العملاء عبر الإنترنت ويجمعون نقاط الوفاء ويشترون المنتجات. ويدير الصالون المواعيد والخدمات والموظفين والإحصائيات.",
     "gi.t": "خلال التربصات",
     "gi.d": "خمسة تربصات في مؤسستين، من 2021 إلى 2025.",
-    "gp.t": "مشاريع شخصية",
-    "gp.d": "أنجزتها في وقتي الخاص، وشيفرتها متاحة للجميع.",
+    "gp.t": "مشاريع شخصية وجماعية",
+    "gp.d": "أنجزتها بمفردي أو مع مطورين آخرين. جرّب الأمثلة أدناه.",
     "ga.t": "مشاريع جامعية",
     "ga.d": "مشاريع جماعية خلال دراستي الهندسية في ESPRIT.",
     "skip": "انتقل إلى المحتوى",
@@ -338,7 +368,60 @@ const UI = {
         ],
         "French, English and Spanish."
       ]
-    ]
+    ],
+    "mm": [
+      [
+        "Document",
+        "contract.pdf, page 4",
+        "Who must be told about a delay?",
+        "The client, within 48 hours, as clause 7 says."
+      ],
+      [
+        "Audio",
+        "meeting.mp3, at 2:14",
+        "What did the team decide?",
+        "To launch the new version in March."
+      ],
+      [
+        "Image",
+        "sign.jpg",
+        "When is the shop closed?",
+        "On Mondays, according to the sign."
+      ],
+      [
+        "Video",
+        "workshop.mp4, at 1:37",
+        "When does the machine stop?",
+        "At 1:37, just after the red light comes on."
+      ]
+    ],
+    "found": "Found in",
+    "sign": "Closed on Mondays",
+    "clause": "7. Delays",
+    "shop": [
+      "Shop and payment",
+      "AI assistant",
+      "Administration",
+      "Driver app"
+    ],
+    "ride": [
+      "Station to airport. Price known in advance: €24.",
+      "Looking for a driver.",
+      "Driver found. Follow the car on the map.",
+      "Your driver has arrived.",
+      "On the way to the airport.",
+      "You have arrived. You can now rate your driver."
+    ],
+    "book": "Book this ride",
+    "again": "Start again",
+    "services": [
+      "Haircut, 30 min",
+      "Colour, 90 min",
+      "Spa treatment, 60 min"
+    ],
+    "pick": "Your appointment will appear here.",
+    "pickTime": "Now choose a time.",
+    "booked": "Booked: {s}, at {h}. You pay at the salon and earn 10 loyalty points."
   },
   "fr": {
     "pause": "Mettre l’animation en pause",
@@ -425,7 +508,60 @@ const UI = {
         ],
         "Le français, l’anglais et l’espagnol."
       ]
-    ]
+    ],
+    "mm": [
+      [
+        "Document",
+        "contrat.pdf, page 4",
+        "Qui prévenir en cas de retard ?",
+        "Le client, sous 48 heures, d’après la clause 7."
+      ],
+      [
+        "Audio",
+        "reunion.mp3, à 2:14",
+        "Qu’a décidé l’équipe ?",
+        "De lancer la nouvelle version en mars."
+      ],
+      [
+        "Image",
+        "panneau.jpg",
+        "Quand la boutique est-elle fermée ?",
+        "Le lundi, d’après le panneau."
+      ],
+      [
+        "Vidéo",
+        "atelier.mp4, à 1:37",
+        "Quand la machine s’arrête-t-elle ?",
+        "À 1:37, juste après l’allumage du voyant rouge."
+      ]
+    ],
+    "found": "Trouvé dans",
+    "sign": "Fermé le lundi",
+    "clause": "7. Retards",
+    "shop": [
+      "Boutique et paiement",
+      "Assistant IA",
+      "Administration",
+      "Application livreur"
+    ],
+    "ride": [
+      "De la gare à l’aéroport. Prix connu à l’avance : 24 €.",
+      "Recherche d’un chauffeur.",
+      "Chauffeur trouvé. Suivez la voiture sur la carte.",
+      "Votre chauffeur est arrivé.",
+      "En route vers l’aéroport.",
+      "Vous êtes arrivé. Vous pouvez noter votre chauffeur."
+    ],
+    "book": "Réserver cette course",
+    "again": "Recommencer",
+    "services": [
+      "Coupe, 30 min",
+      "Couleur, 90 min",
+      "Soin spa, 60 min"
+    ],
+    "pick": "Votre rendez-vous s’affichera ici.",
+    "pickTime": "Choisissez maintenant une heure.",
+    "booked": "Réservé : {s}, à {h}. Vous payez au salon et gagnez 10 points de fidélité."
   },
   "ar": {
     "pause": "إيقاف الحركة",
@@ -511,6 +647,59 @@ const UI = {
         ],
         "الفرنسية والإنجليزية والإسبانية."
       ]
-    ]
+    ],
+    "mm": [
+      [
+        "وثيقة",
+        "contract.pdf، الصفحة 4",
+        "من يجب إعلامه عند التأخير؟",
+        "العميل، خلال 48 ساعة، حسب البند 7."
+      ],
+      [
+        "صوت",
+        "meeting.mp3، عند 2:14",
+        "ماذا قرر الفريق؟",
+        "إطلاق النسخة الجديدة في مارس."
+      ],
+      [
+        "صورة",
+        "sign.jpg",
+        "متى يغلق المتجر؟",
+        "يوم الاثنين، حسب اللافتة."
+      ],
+      [
+        "فيديو",
+        "workshop.mp4، عند 1:37",
+        "متى تتوقف الآلة؟",
+        "عند 1:37، مباشرة بعد اشتعال الضوء الأحمر."
+      ]
+    ],
+    "found": "وُجد في",
+    "sign": "مغلق يوم الاثنين",
+    "clause": "7. التأخير",
+    "shop": [
+      "المتجر والدفع",
+      "المساعد الذكي",
+      "الإدارة",
+      "تطبيق الموصّل"
+    ],
+    "ride": [
+      "من المحطة إلى المطار. السعر معروف مسبقا: 24 يورو.",
+      "جار البحث عن سائق.",
+      "تم العثور على سائق. تابع السيارة على الخريطة.",
+      "وصل سائقك.",
+      "في الطريق إلى المطار.",
+      "لقد وصلت. يمكنك الآن تقييم السائق."
+    ],
+    "book": "احجز هذا المشوار",
+    "again": "إعادة",
+    "services": [
+      "قص الشعر، 30 دقيقة",
+      "صبغة، 90 دقيقة",
+      "عناية سبا، 60 دقيقة"
+    ],
+    "pick": "سيظهر موعدك هنا.",
+    "pickTime": "اختر الآن وقتا.",
+    "booked": "تم الحجز: {s}، على الساعة {h}. الدفع في الصالون، وتربح 10 نقاط وفاء."
   }
 };

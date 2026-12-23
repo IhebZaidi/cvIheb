@@ -13,7 +13,7 @@ My personal website: experience, projects, skills and contact details, in Englis
 - **An animated diagram** of the multimodal RAG system I built, with prepared questions about me
 - **A timeline** where work and studies share the same scale
 - **My projects** from internships, personal work and university
-- **Two examples to try**: [Data Masker](https://github.com/IhebZaidi/masque-donnees) and [questions about a CV](https://github.com/IhebZaidi/RAG)
+- **Examples to try**: multimodal RAG, an online shop (video), a ride booking app, a hair salon, [Data Masker](https://github.com/IhebZaidi/masque-donnees) and [questions about a CV](https://github.com/IhebZaidi/RAG)
 - **Light and dark modes**, with a moving background
 - **A contact form**, plus WhatsApp, phone and email
 
@@ -56,4 +56,4 @@ The template receives `prenom`, `email`, `sujet` and `message`.
 
 ## Credits
 
-The typeface is [Readex Pro](https://github.com/ThomasJockin/readexpro), under the SIL Open Font License. The LinkedIn and WhatsApp icons come from [Font Awesome Free](https://fontawesome.com/license/free), under CC BY 4.0.
+The typeface is [Readex Pro](https://github.com/ThomasJockin/readexpro), under the SIL Open Font License. The LinkedIn and WhatsApp icons come from [Font Awesome Free](https://fontawesome.com/license/free), under CC BY 4.0. The product photos in the shop videos are under Creative Commons licences: see the [list of authors](assets/video/CREDITS.md).

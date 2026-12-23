@@ -125,6 +125,10 @@ function setLang(next) {
   drawPipeline();
   drawQuestions();
   drawRag();
+  drawMulti();
+  drawShop();
+  drawRide();
+  drawSalon();
   labelButtons();
 }
 
@@ -273,6 +277,148 @@ async function search(button, useful, answer) {
   }
   await wait(350);
   if (current()) type(out, answer, current);
+}
+
+/* A row of buttons where one can be chosen */
+function chips(host, labels, pick) {
+  const all = labels.map((label, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => {
+      all.forEach((x) => x.setAttribute('aria-pressed', x === b));
+      pick(i, label);
+    };
+    return b;
+  });
+  host.replaceChildren(...all);
+  return all;
+}
+
+/* Multimodal RAG: one small picture for each kind of file */
+let multi = 0;
+function filePicture(kind) {
+  const wave = Array.from({ length: 34 }, (_, i) => {
+    const h = 14 + Math.abs(Math.sin(i * 1.3) * 46) + (i % 5) * 5;
+    return `<path class="draw" pathLength="1" style="--d:${(i * 0.02).toFixed(2)}s" d="M${40 + i * 12} ${70 - h / 2}v${h}" stroke="${i > 14 && i < 21 ? '#ffc857' : '#fff'}"/>`;
+  }).join('');
+  return [
+    `<rect x="130" y="14" width="220" height="120" rx="6" fill="#fff"/><g stroke="#a3abaf" stroke-width="7" stroke-linecap="round"><path d="M150 36h150M150 54h176M150 108h160"/></g><rect class="pop" style="--d:.5s" x="142" y="67" width="196" height="28" rx="4" fill="#ffc857"/><text x="240" y="87" text-anchor="middle" font-size="16" font-weight="600" fill="#1c2428">${UI[lang].clause}</text>`,
+    `<g stroke-width="6" stroke-linecap="round">${wave}</g><text x="246" y="138" text-anchor="middle" font-size="15" fill="#fff">2:14</text>`,
+    `<rect x="110" y="12" width="260" height="124" rx="8" fill="#6da699"/><path d="M180 12v26M300 12v26" stroke="#1c2428" stroke-width="4"/><rect x="140" y="38" width="200" height="62" rx="6" fill="#fff"/><text x="240" y="76" text-anchor="middle" font-size="19" font-weight="600" fill="#1c2428">${UI[lang].sign}</text><rect class="draw" pathLength="1" style="--d:.4s" x="132" y="30" width="216" height="78" rx="6" fill="none" stroke="#ffc857" stroke-width="5"/>`,
+    `<rect x="110" y="8" width="260" height="104" rx="8" fill="#6da699"/><rect x="170" y="44" width="140" height="68" fill="#1c2428"/><circle class="pop" style="--d:.5s" cx="240" cy="34" r="13" fill="#e5484d"/><circle cx="205" cy="80" r="17" fill="#fff"/><circle cx="275" cy="80" r="17" fill="#fff"/><path d="M110 130h260" stroke="#6da699" stroke-width="6" stroke-linecap="round"/><path class="draw" pathLength="1" d="M110 130h150" stroke="#ffc857" stroke-width="6" stroke-linecap="round"/><circle class="pop" style="--d:.8s" cx="260" cy="130" r="8" fill="#ffc857"/><text x="292" y="126" font-size="13" fill="#fff">1:37</text>`,
+  ][kind];
+}
+
+function drawMulti() {
+  multi += 1;
+  $('#mm-view').innerHTML = '';
+  $('#mm-question').textContent = '';
+  $('#mm-answer').textContent = '';
+  chips($('#mm-files'), UI[lang].mm.map(([name]) => name), async (i) => {
+    multi += 1;
+    const turn = multi;
+    const [, source, question, answer] = UI[lang].mm[i];
+    $('#mm-view').innerHTML = `<svg class="viz" viewBox="0 0 480 148" direction="ltr" aria-hidden="true">${filePicture(i)}</svg>`;
+    const view = $('#mm-view svg');
+    view.getBoundingClientRect();
+    view.classList.add('seen');
+    $('#mm-question').textContent = question;
+    const out = $('#mm-answer');
+    const text = document.createElement('p');
+    const from = document.createElement('p');
+    from.className = 'from';
+    from.textContent = `${UI[lang].found} ${source}`;
+    if (calm) { text.textContent = answer; out.replaceChildren(text, from); return; }
+    out.innerHTML = '<span class="thinking"><i></i><i></i><i></i></span>';
+    await wait(1300);
+    if (turn !== multi) return;
+    out.replaceChildren(text);
+    await type(text, answer, () => turn === multi);
+    if (turn === multi) out.append(from);
+  });
+}
+
+/* Online shop: recordings, in French for French visitors and in English otherwise */
+const videos = ['shop', 'assistant', 'admin', 'driver'];
+function drawShop() {
+  const video = $('#sh-video');
+  const show = (i) => {
+    video.pause();
+    video.poster = `assets/video/${videos[i]}.jpg`;
+    video.src = `assets/video/${videos[i]}-${lang === 'fr' ? 'fr' : 'en'}.mp4`;
+    video.setAttribute('aria-label', UI[lang].shop[i]);
+  };
+  const tabs = chips($('#sh-tabs'), UI[lang].shop, (i) => { show(i); video.play().catch(() => {}); });
+  tabs[0].setAttribute('aria-pressed', 'true');
+  show(0);
+}
+
+/* Travioo: the car reaches the client, then drives to the airport */
+let ride = 0;
+function drawRide() {
+  ride += 1;
+  const [ready, looking, found, here, going, done] = UI[lang].ride;
+  const status = $('#tv-status');
+  const button = $('#tv-go');
+  const car = $('#tv-car');
+  const place = (path, k) => {
+    const length = path.getTotalLength();
+    const p = path.getPointAtLength(length * k);
+    const q = path.getPointAtLength(Math.min(length, length * k + 2));
+    const o = path.getPointAtLength(Math.max(0, length * k - 2));
+    car.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${(Math.atan2(q.y - o.y, q.x - o.x) * 180) / Math.PI})`);
+  };
+  const drive = (path, ms, turn) => new Promise((ok) => {
+    const start = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, Math.max(0, (t - start) / ms));
+      if (turn !== ride) { ok(); return; }
+      place(path, k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k));
+      if (k < 1) requestAnimationFrame(step); else ok();
+    };
+    requestAnimationFrame(step);
+  });
+  place($('#tv-near'), 0);
+  status.textContent = ready;
+  button.hidden = false;
+  button.disabled = false;
+  button.textContent = UI[lang].book;
+  button.onclick = async () => {
+    ride += 1;
+    const turn = ride;
+    const say = (text) => { if (turn === ride) status.textContent = text; };
+    button.disabled = true;
+    place($('#tv-near'), 0);
+    say(looking);
+    await wait(1200);
+    say(found);
+    if (calm) { if (turn === ride) place($('#tv-near'), 1); await wait(1500); } else await drive($('#tv-near'), 3200, turn);
+    say(here);
+    await wait(1400);
+    say(going);
+    if (calm) { if (turn === ride) place($('#tv-far'), 1); await wait(1500); } else await drive($('#tv-far'), 3800, turn);
+    say(done);
+    if (turn === ride) {
+      button.textContent = UI[lang].again;
+      button.disabled = false;
+    }
+  };
+}
+
+/* Re-Glow: a service and a time make an appointment */
+function drawSalon() {
+  let service = '';
+  let time = '';
+  const ticket = $('#rg-ticket');
+  const update = () => {
+    if (service && time) ticket.textContent = UI[lang].booked.replace('{s}', service).replace('{h}', time);
+    else ticket.textContent = service ? UI[lang].pickTime : UI[lang].pick;
+  };
+  chips($('#rg-services'), UI[lang].services, (i, label) => { service = label; update(); });
+  chips($('#rg-times'), ['10:00', '11:30', '14:00', '16:30'], (i, label) => { time = label; update(); });
+  update();
 }
 
 function burst() {
@@ -430,6 +576,9 @@ once($('#ask'), 0.5, () => {
 });
 once($('#rag'), 0.6, () => {
   if (!document.querySelector('#rag-questions [aria-pressed=true]')) $('#rag-questions button').click();
+});
+once($('#mm'), 0.6, () => {
+  if (!document.querySelector('#mm-files [aria-pressed=true]')) $('#mm-files button').click();
 });
 once($('#time'), 0.15, () => $('#time').classList.add('seen'));
 document.querySelectorAll('.viz').forEach((v) => {
