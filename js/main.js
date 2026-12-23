@@ -612,29 +612,24 @@ if (navigator.clipboard) {
   };
 }
 
-/* Contact form: sent through EmailJS, with the settings kept in Vercel */
+/* Contact form: sent to my inbox by Web3Forms. This key is public by design:
+   it can only send messages to my own address. */
+const FORM_KEY = 'ce3f034b-ee37-430b-a301-96b8c0033983';
 $('#form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target;
   const button = form.querySelector('button');
   const status = $('#status');
+  const data = new FormData(form);
+  data.append('access_key', FORM_KEY);
+  data.append('from_name', 'Portfolio');
+  if (!data.get('subject').trim()) data.set('subject', 'Message from my portfolio');
   button.disabled = true;
   status.textContent = UI[lang].sending;
   try {
-    const settings = await fetch('/api/config');
-    if (!settings.ok) throw new Error('Contact form is not configured');
-    const c = await settings.json();
-    const sent = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        service_id: c.SERVICE_ID,
-        template_id: c.TEMPLATE_ID,
-        user_id: c.PUBLIC_KEY,
-        template_params: Object.fromEntries(new FormData(form)),
-      }),
-    });
-    if (!sent.ok) throw new Error(await sent.text());
+    const answer = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+    const result = await answer.json();
+    if (!answer.ok || !result.success) throw new Error(result.message);
     form.reset();
     status.textContent = UI[lang].sent;
   } catch (error) {

@@ -392,9 +392,10 @@
     </a>
     </div>
     <form id="form">
-      <label><span data-i="o.n">Your name</span><input name="prenom" autocomplete="name" required></label>
+      <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label><span data-i="o.n">Your name</span><input name="name" autocomplete="name" required></label>
       <label><span data-i="o.e">Your email</span><input name="email" type="email" autocomplete="email" required></label>
-      <label><span data-i="o.s">Subject</span><input name="sujet"></label>
+      <label><span data-i="o.s">Subject</span><input name="subject"></label>
       <label><span data-i="o.m">Message</span><textarea name="message" rows="5" required></textarea></label>
       <button class="btn sun" type="submit" data-i="o.b">Send the message</button>
       <p id="status" role="status"></p>

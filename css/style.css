@@ -270,6 +270,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .reach{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:3rem 4rem;align-items:start}
 .contact form{display:grid;gap:1rem}
+.trap{display:none}
 .contact label span{display:block;margin-bottom:.3rem}
 .contact input,.contact textarea{width:100%;font:inherit;color:var(--night);background:#fff;border:0;border-radius:6px;padding:.7rem .9rem}
 .contact textarea{resize:vertical;display:block}

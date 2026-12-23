@@ -21,7 +21,7 @@ Animations are turned off for visitors who ask their device for reduced motion.
 
 ## Built with
 
-HTML, CSS and JavaScript, with no framework and no build step. The site is hosted on Vercel, and the contact form sends messages through [EmailJS](https://www.emailjs.com/).
+HTML, CSS and JavaScript, with no framework and no build step. The site is hosted on Vercel, and the contact form sends messages through [Web3Forms](https://web3forms.com/).
 
 | File | Role |
 |---|---|
@@ -29,7 +29,6 @@ HTML, CSS and JavaScript, with no framework and no build step. The site is hoste
 | `css/style.css` | Colours, layout and right-to-left support |
 | `js/main.js` | Languages, animations and contact form |
 | `js/translations.js` | French and Arabic text |
-| `api/config.js` | Gives the form its settings, read from Vercel |
 | `pages/` | Redirects from the addresses of the old version |
 
 ## Run it on your computer
@@ -40,19 +39,11 @@ cd cvIheb
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. The contact form needs Vercel to work: run `npx vercel dev` instead to test it.
+Then open <http://localhost:8000>.
 
-## Contact form settings
+## Contact form
 
-Add these three environment variables in the Vercel project, then redeploy:
-
-| Variable | Where to find it in EmailJS |
-|---|---|
-| `SERVICE_ID` | Email Services |
-| `TEMPLATE_ID` | Email Templates |
-| `PUBLIC_KEY` | Account, General |
-
-The template receives `prenom`, `email`, `sujet` and `message`.
+Messages arrive by email. To use the form on your own site, create an access key on [Web3Forms](https://web3forms.com/) and replace `FORM_KEY` in `js/main.js`. This key can be public.
 
 ## Credits
 
