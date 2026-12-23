@@ -1,4 +1,4 @@
-# Iheb Zaidi, portfolio
+# <img src="assets/logo.svg" width="34" height="34" alt=""> Iheb Zaidi, portfolio
 
 My personal website: experience, projects, skills and contact details, in English, French and Arabic.
 
@@ -9,9 +9,12 @@ My personal website: experience, projects, skills and contact details, in Englis
 ## What is on the page
 
 - **A name made of data points** that gather into letters and move away from the pointer
+- **An introduction** with my studies and my experience, counted up to today
 - **An animated diagram** of the multimodal RAG system I built, with prepared questions about me
 - **A timeline** where work and studies share the same scale
-- **A live example** of my open-source tool, [Data Masker](https://github.com/IhebZaidi/masque-donnees)
+- **My projects** from internships, personal work and university
+- **Two examples to try**: [Data Masker](https://github.com/IhebZaidi/masque-donnees) and [questions about a CV](https://github.com/IhebZaidi/RAG)
+- **Light and dark modes**, with a moving background
 - **A contact form**, plus WhatsApp, phone and email
 
 Animations are turned off for visitors who ask their device for reduced motion.
@@ -53,4 +56,4 @@ The template receives `prenom`, `email`, `sujet` and `message`.
 
 ## Credits
 
-The typeface is [Readex Pro](https://github.com/ThomasJockin/readexpro), under the SIL Open Font License.
+The typeface is [Readex Pro](https://github.com/ThomasJockin/readexpro), under the SIL Open Font License. The LinkedIn and WhatsApp icons come from [Font Awesome Free](https://fontawesome.com/license/free), under CC BY 4.0.

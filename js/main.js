@@ -8,6 +8,108 @@ let lang = 'en';
 let paused = calm;
 let routes = [];
 
+/* Light and dark */
+const themeButton = $('#theme');
+themeButton.hidden = false;
+function setTheme(next) {
+  root.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) { /* storage is blocked: the choice lasts for this visit */ }
+  readColours();
+  labelButtons();
+}
+themeButton.onclick = () => {
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  if (calm || !document.startViewTransition) { setTheme(next); return; }
+  const b = themeButton.getBoundingClientRect();
+  const x = b.left + b.width / 2;
+  const y = b.top + b.height / 2;
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(() => setTheme(next)).ready.then(() => {
+    root.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+      { duration: 700, easing: 'cubic-bezier(.5,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
+    );
+  });
+};
+
+/* Moving background */
+let colours = {};
+const redraw = [];
+function readColours() {
+  const v = getComputedStyle(root);
+  const get = (n) => v.getPropertyValue(n).trim();
+  colours = {
+    page: [get('--stream-a'), get('--stream-a'), get('--stream-b')],
+    green: ['#184b43', '#1c544b', '#3a5a41'],
+    wall: [get('--stream-c'), get('--stream-c'), get('--stream-a')],
+  };
+  redraw.forEach((f) => f());
+}
+
+function streams(host, palette, whole) {
+  const canvas = document.createElement('canvas');
+  canvas.className = whole ? 'streams whole' : 'streams';
+  canvas.setAttribute('aria-hidden', 'true');
+  host.prepend(canvas);
+  const g = canvas.getContext('2d');
+  let w = 0;
+  let h = 0;
+  let bars = [];
+  let visible = false;
+  let running = false;
+  let before = 0;
+  const draw = () => {
+    g.clearRect(0, 0, w, h);
+    bars.forEach((b) => {
+      g.fillStyle = colours[palette][b.c];
+      g.beginPath();
+      g.roundRect(b.x, b.y, b.w, b.h, b.h / 2);
+      g.fill();
+    });
+  };
+  const step = (t) => {
+    if (!visible || document.hidden) { running = false; return; }
+    const dt = Math.min(50, t - before) / 1000;
+    before = t;
+    if (!paused) {
+      bars.forEach((b) => {
+        b.x += b.v * dt;
+        if (b.x > w + 20) { b.x = -b.w - 20; b.y = Math.random() * h; }
+      });
+      draw();
+    }
+    requestAnimationFrame(step);
+  };
+  const start = () => {
+    if (running || calm || !visible) return;
+    running = true;
+    before = performance.now();
+    requestAnimationFrame(step);
+  };
+  const size = () => {
+    const box = whole ? { width: innerWidth, height: innerHeight } : host.getBoundingClientRect();
+    if (Math.round(box.width) === w && Math.abs(box.height - h) < 120) return;
+    w = Math.round(box.width);
+    h = Math.round(box.height);
+    canvas.width = w;
+    canvas.height = h;
+    bars = Array.from({ length: Math.min(60, Math.round((w * h) / 26000)) }, () => {
+      const near = Math.random();
+      return { x: Math.random() * w, y: Math.random() * h, w: 30 + near * 130, h: 4 + near * 9, v: 10 + near * 38, c: Math.floor(Math.random() * 3) };
+    });
+    draw();
+  };
+  redraw.push(draw);
+  new ResizeObserver(size).observe(whole ? root : host);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(canvas);
+  document.addEventListener('visibilitychange', start);
+}
+readColours();
+streams(document.body, 'page', true);
+streams($('.hero'), 'green');
+streams($('.flow'), 'wall');
+streams($('.contact'), 'green');
+
 /* Languages */
 function setLang(next) {
   lang = UI[next] ? next : 'en';
@@ -19,8 +121,10 @@ function setLang(next) {
   document.querySelectorAll('[data-wa]').forEach((a) => {
     a.href = `https://wa.me/21652107756?text=${encodeURIComponent(UI[lang].hello)}`;
   });
+  sayYears();
   drawPipeline();
   drawQuestions();
+  drawRag();
   labelButtons();
 }
 
@@ -28,6 +132,19 @@ function labelButtons() {
   $('#pause').textContent = paused ? UI[lang].play : UI[lang].pause;
   $('#mask-btn').textContent = $('#mask').classList.contains('masked') ? UI[lang].show : UI[lang].mask;
   $('#copy').textContent = UI[lang].copy;
+  const other = root.dataset.theme === 'dark' ? UI[lang].light : UI[lang].dark;
+  themeButton.setAttribute('aria-label', other);
+  themeButton.title = other;
+}
+
+/* Experience: 20 months of internships, plus full months in the job since November 2025 */
+function sayYears() {
+  const d = new Date();
+  const months = 20 + (d.getFullYear() - 2025) * 12 + d.getMonth() - 10;
+  const locale = lang === 'ar' ? 'ar-TN' : lang;
+  const say = (n, unit) => new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'long' }).format(n);
+  const parts = [[Math.floor(months / 12), 'year'], [months % 12, 'month']].filter(([n]) => n > 0);
+  $('#years').textContent = new Intl.ListFormat(locale, { type: 'conjunction' }).format(parts.map(([n, u]) => say(n, u)));
 }
 
 /* Pipeline: files travel through each step and come out as an answer */
@@ -97,7 +214,11 @@ async function ask(button, answer) {
   burst();
   await wait(1300);
   if (turn !== asking) return;
-  /* Screen readers get the whole answer at once; the typing is only visual */
+  type(out, answer, () => turn === asking);
+}
+
+/* Screen readers get the whole answer at once; the typing is only visual */
+async function type(out, answer, current) {
   const full = document.createElement('span');
   full.className = 'heard';
   full.textContent = answer;
@@ -106,10 +227,52 @@ async function ask(button, answer) {
   out.replaceChildren(full, typed);
   const words = answer.split(' ');
   for (let i = 1; i <= words.length; i += 1) {
-    if (turn !== asking) return;
+    if (!current()) return;
     typed.textContent = words.slice(0, i).join(' ');
     await wait(55);
   }
+}
+
+/* CV example: read each passage, light up the useful ones, then answer */
+let searching = 0;
+const passages = [...document.querySelectorAll('#rag-paper p')];
+
+function drawRag() {
+  searching += 1;
+  $('#rag-answer').textContent = '';
+  passages.forEach((p) => p.classList.remove('found', 'reading'));
+  $('#rag-questions').replaceChildren(...UI[lang].rag.map(([question, useful, answer]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = question;
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => search(b, useful, answer);
+    return b;
+  }));
+}
+
+async function search(button, useful, answer) {
+  searching += 1;
+  const turn = searching;
+  const current = () => turn === searching;
+  const out = $('#rag-answer');
+  document.querySelectorAll('#rag-questions button').forEach((b) => b.setAttribute('aria-pressed', b === button));
+  passages.forEach((p) => p.classList.remove('found', 'reading'));
+  if (calm) {
+    useful.forEach((i) => passages[i].classList.add('found'));
+    out.textContent = answer;
+    return;
+  }
+  out.innerHTML = '<span class="thinking"><i></i><i></i><i></i></span>';
+  for (let i = 0; i < passages.length; i += 1) {
+    passages[i].classList.add('reading');
+    await wait(260);
+    if (!current()) return;
+    passages[i].classList.remove('reading');
+    if (useful.includes(i)) passages[i].classList.add('found');
+  }
+  await wait(350);
+  if (current()) type(out, answer, current);
 }
 
 function burst() {
@@ -184,7 +347,7 @@ async function gatherName() {
     }
   }
   if (!dots.length) return;
-  $('.hero').prepend(canvas);
+  $('.hero .wrap').before(canvas);
   h1.classList.add('dissolved');
 
   const mouse = { x: -999, y: -999, seen: -9999 };
@@ -209,7 +372,7 @@ async function gatherName() {
         d.x += d.vx;
         d.y += d.vy;
       }
-      g.fillStyle = d.c > 0.9 ? '#ffc857' : d.c > 0.6 ? '#2f7d6e' : '#1c2428';
+      g.fillStyle = d.c > 0.85 ? '#ffc857' : d.c > 0.6 ? '#6da699' : '#ffffff';
       g.fillRect(d.x, d.y, gap - 0.8, gap - 0.8);
     });
     h1.classList.toggle('dissolved', !settled);
@@ -236,6 +399,7 @@ $('#pause').onclick = () => {
   paused = !paused;
   const svg = $('#pipeline svg');
   if (paused) svg.pauseAnimations(); else svg.unpauseAnimations();
+  root.classList.toggle('paused', paused);
   labelButtons();
 };
 
@@ -261,7 +425,22 @@ $('#mask-btn').onclick = () => { mask.classList.toggle('masked'); labelButtons()
 const once = (el, ratio, run) => new IntersectionObserver((seen, o) => {
   if (seen.some((s) => s.isIntersecting)) { o.disconnect(); run(); }
 }, { threshold: ratio }).observe(el);
+once($('#ask'), 0.5, () => {
+  if (!document.querySelector('#questions [aria-pressed=true]')) $('#questions button').click();
+});
+once($('#rag'), 0.6, () => {
+  if (!document.querySelector('#rag-questions [aria-pressed=true]')) $('#rag-questions button').click();
+});
 once($('#time'), 0.15, () => $('#time').classList.add('seen'));
+document.querySelectorAll('.viz').forEach((v) => {
+  once(v, 0.4, () => v.classList.add('seen'));
+  v.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse' || calm) return;
+    v.classList.remove('seen');
+    v.getBoundingClientRect();
+    v.classList.add('seen');
+  });
+});
 once(mask, 0.7, () => setTimeout(() => {
   if (!mask.classList.contains('masked')) { mask.classList.add('masked'); labelButtons(); }
 }, 900));

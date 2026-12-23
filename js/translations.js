@@ -39,13 +39,19 @@ const TEXT = {
     "p1.t": "Questions sur un CV",
     "p1.d": "Envoyez un CV en PDF ou DOCX, posez une question et obtenez une réponse tirée du document.",
     "p2.t": "Prévision des ventes",
-    "p2.d": "Entraîne quatre modèles de prévision sur un fichier de ventes et compare leurs résultats.",
+    "p2.d": "Entraîne quatre modèles de prévision sur un fichier de ventes et compare leurs résultats. Réalisé chez Elyadata en 2024.",
     "p3.t": "Mises à jour automatiques",
     "p3.d": "Montre comment Renovate garde à jour les bibliothèques d’une API et de sa base de données.",
     "p4.t": "Gestion de stages, ESPRIT",
     "p4.d": "Application web en microservices, architecture hexagonale, connexion avec Keycloak et fichiers stockés dans MinIO.",
     "p5.t": "Trocit, ESPRIT",
     "p5.d": "Application desktop et mobile pour les communautés, les clubs et les avis, réalisée par une équipe de six.",
+    "p6.t": "RAG multimodal",
+    "p6.d": "Répond à des questions à partir de textes, d’audio, d’images et de vidéos. Mon projet de fin d’études chez Elyadata, en 2025.",
+    "p7.t": "Supervision en temps réel",
+    "p7.d": "Affiche en direct l’activité d’une application d’annotation audio. Réalisé chez Elyadata en 2022.",
+    "p8.t": "Administration du registre national",
+    "p8.d": "Refonte de l’espace d’administration des bureaux d’enregistrement, à l’Agence tunisienne d’Internet en 2023.",
     "s0": "IA et machine learning",
     "s1": "Données",
     "s2": "Backend",
@@ -55,7 +61,26 @@ const TEXT = {
     "s6": "Supervision",
     "s7": "Langues parlées",
     "s7v": "Arabe (langue maternelle), français (courant), anglais (professionnel)",
+    "m.t": "Masque-données",
+    "m.d": "Un outil open source qui retire les données personnelles d’un fichier avant de le partager. Tout se passe sur votre ordinateur, et une même donnée reçoit toujours la même étiquette.",
+    "m.n": "Nom",
+    "m.e": "E-mail",
+    "m.p": "Téléphone",
+    "r.d": "Une application web où l’on envoie un CV en PDF ou DOCX pour lui poser des questions. Elle trouve les passages les plus proches, puis un modèle de langage écrit la réponse à partir de ceux-ci.",
+    "r.n": "Exemple avec un CV fictif et des réponses préparées. Choisissez une question.",
+    "r.1": "Alice Exemple, analyste de données",
+    "r.2": "2022 – 2025 : analyste dans une entreprise de commerce. Rapports de ventes avec Power BI.",
+    "r.3": "2020 – 2022 : assistante dans une entreprise de logistique. Nettoyage des données de stock avec Python.",
+    "r.4": "Master en statistiques, 2020.",
+    "r.5": "Langues : français, anglais et espagnol.",
+    "gi.t": "Pendant mes stages",
+    "gi.d": "Cinq stages dans deux organismes, de 2021 à 2025.",
+    "gp.t": "Projets personnels",
+    "gp.d": "Réalisés sur mon temps libre, avec un code public.",
+    "ga.t": "Projets académiques",
+    "ga.d": "Projets d’équipe pendant mes études d’ingénieur à ESPRIT.",
     "skip": "Aller au contenu",
+    "n0": "À propos",
     "n1": "Parcours",
     "n2": "Projets",
     "n3": "Compétences",
@@ -63,8 +88,19 @@ const TEXT = {
     "h1": "Iheb Zaidi",
     "role": "Software Data Engineer",
     "about": "Je transforme des documents, des enregistrements et des données brutes en applications que l’on peut interroger. Je travaille sur toute la chaîne : l’API Python, les modèles d’IA, l’interface web et le déploiement sur Kubernetes.",
-    "mail": "M’écrire",
+    "li": "Voir mon LinkedIn",
     "wa": "Discuter sur WhatsApp",
+    "mail": "M’écrire",
+    "b.t": "À propos de moi",
+    "b.1": "Je suis ingénieur en informatique, en Tunisie, spécialisé en génie logiciel, avec une première formation en big data. J’aime les projets où les deux se rencontrent : des logiciels utiles, construits sur les données et l’IA.",
+    "b.2": "J’ai commencé par un stage chez Elyadata en 2021, j’y suis revenu trois fois, puis j’ai rejoint l’équipe en 2025. Je travaille avec rigueur, seul comme en équipe.",
+    "b.x": "Expérience en logiciel et données",
+    "b.xd": "20 mois de stages, puis un poste à plein temps depuis novembre 2025",
+    "b.s": "Études",
+    "b.s1": "Diplôme d’ingénieur, génie logiciel",
+    "b.s2": "Licence, big data et analyse de données",
+    "b.l": "Langues",
+    "b.ld": "Arabe, français et anglais",
     "f.t": "Posez une question, la réponse vient de vos propres fichiers",
     "f.d": "C’est le système que j’ai construit pour mon projet de fin d’études chez Elyadata. Il lit du texte, de l’audio, des images et de la vidéo, puis répond à partir de ce qu’il a trouvé.",
     "a.t": "Essayez avec des questions sur moi",
@@ -75,17 +111,13 @@ const TEXT = {
     "l2": "Stages",
     "l3": "Études",
     "p.t": "Projets",
-    "m.t": "Masque-données",
-    "m.d": "Un outil open source qui retire les données personnelles d’un fichier avant de le partager. Tout se passe sur votre ordinateur, et une même donnée reçoit toujours la même étiquette.",
-    "m.n": "Nom",
-    "m.e": "E-mail",
-    "m.p": "Téléphone",
     "k.t": "Compétences",
     "c.t": "Certifications",
     "c4": "British Council Aptis, anglais, 2021",
     "c5": "Certificat Voltaire, français, 2021",
     "q.t": "Un poste ou un projet data à me proposer ?",
     "q.d": "Écrivez-moi en français, en anglais ou en arabe.",
+    "li2": "Voir mon profil LinkedIn",
     "o.n": "Votre nom",
     "o.e": "Votre e-mail",
     "o.s": "Sujet",
@@ -131,13 +163,19 @@ const TEXT = {
     "p1.t": "أسئلة حول سيرة ذاتية",
     "p1.d": "حمّل سيرة ذاتية بصيغة PDF أو DOCX واطرح سؤالا لتحصل على إجابة من الوثيقة.",
     "p2.t": "توقع المبيعات",
-    "p2.d": "يدرّب أربعة نماذج توقع على ملف مبيعات ويقارن نتائجها.",
+    "p2.d": "يدرّب أربعة نماذج توقع على ملف مبيعات ويقارن نتائجها. أُنجز لدى Elyadata سنة 2024.",
     "p3.t": "تحديث تلقائي للمكتبات",
     "p3.d": "يبيّن كيف يحافظ Renovate على تحديث مكتبات واجهة برمجية وقاعدة بياناتها.",
     "p4.t": "إدارة التربصات، ESPRIT",
     "p4.d": "تطبيق ويب بخدمات مصغرة وهندسة سداسية، مع تسجيل الدخول عبر Keycloak وتخزين الملفات في MinIO.",
     "p5.t": "Trocit، ESPRIT",
     "p5.d": "تطبيق مكتبي وجوال للمجتمعات والنوادي والتقييمات، أنجزه فريق من ستة أعضاء.",
+    "p6.t": "نظام RAG متعدد الوسائط",
+    "p6.d": "يجيب عن الأسئلة انطلاقا من النصوص والصوت والصور والفيديو. مشروع ختم دراستي لدى Elyadata سنة 2025.",
+    "p7.t": "مراقبة آنية",
+    "p7.d": "يعرض مباشرة نشاط تطبيق لتوسيم الملفات الصوتية. أُنجز لدى Elyadata سنة 2022.",
+    "p8.t": "إدارة السجل الوطني",
+    "p8.d": "إعادة بناء فضاء إدارة مكاتب التسجيل، لدى الوكالة التونسية للإنترنت سنة 2023.",
     "s0": "الذكاء الاصطناعي وتعلم الآلة",
     "s1": "البيانات",
     "s2": "الخلفية",
@@ -147,7 +185,26 @@ const TEXT = {
     "s6": "المراقبة",
     "s7": "اللغات",
     "s7v": "العربية (اللغة الأم)، الفرنسية (بطلاقة)، الإنجليزية (مستوى مهني)",
+    "m.t": "إخفاء البيانات",
+    "m.d": "أداة مفتوحة المصدر تزيل البيانات الشخصية من الملف قبل مشاركته. تعمل بالكامل على حاسوبك، وتحصل المعلومة نفسها دائما على الرمز نفسه.",
+    "m.n": "الاسم",
+    "m.e": "البريد",
+    "m.p": "الهاتف",
+    "r.d": "تطبيق ويب تحمّل فيه سيرة ذاتية بصيغة PDF أو DOCX وتطرح أسئلة عنها. يجد المقاطع الأقرب ثم يكتب نموذج لغوي الإجابة انطلاقا منها.",
+    "r.n": "مثال بسيرة ذاتية خيالية وإجابات معدّة مسبقا. اختر سؤالا.",
+    "r.1": "Alice Exemple، محللة بيانات",
+    "r.2": "2022 – 2025: محللة في شركة تجارية. أعدت تقارير المبيعات باستعمال Power BI.",
+    "r.3": "2020 – 2022: مساعدة في شركة لوجستية. نظفت بيانات المخزون باستعمال Python.",
+    "r.4": "ماجستير في الإحصاء، 2020.",
+    "r.5": "اللغات: الفرنسية والإنجليزية والإسبانية.",
+    "gi.t": "خلال التربصات",
+    "gi.d": "خمسة تربصات في مؤسستين، من 2021 إلى 2025.",
+    "gp.t": "مشاريع شخصية",
+    "gp.d": "أنجزتها في وقتي الخاص، وشيفرتها متاحة للجميع.",
+    "ga.t": "مشاريع جامعية",
+    "ga.d": "مشاريع جماعية خلال دراستي الهندسية في ESPRIT.",
     "skip": "انتقل إلى المحتوى",
+    "n0": "من أنا",
     "n1": "المسيرة",
     "n2": "المشاريع",
     "n3": "المهارات",
@@ -155,8 +212,19 @@ const TEXT = {
     "h1": "Iheb Zaidi",
     "role": "مهندس برمجيات وبيانات",
     "about": "أحوّل الوثائق والتسجيلات والبيانات الخام إلى تطبيقات يمكن طرح الأسئلة عليها. أعمل على السلسلة كاملة: واجهة Python البرمجية ونماذج الذكاء الاصطناعي وواجهة الويب والنشر على Kubernetes.",
-    "mail": "راسلني",
+    "li": "حسابي على LinkedIn",
     "wa": "تحدث معي على WhatsApp",
+    "mail": "راسلني",
+    "b.t": "من أنا",
+    "b.1": "أنا مهندس إعلامية من تونس، مختص في هندسة البرمجيات، مع تكوين أول في البيانات الضخمة. أحب المشاريع التي تجمع بينهما: برمجيات مفيدة مبنية على البيانات والذكاء الاصطناعي.",
+    "b.2": "بدأت بتربص لدى Elyadata سنة 2021، وعدت إليها ثلاث مرات، ثم انضممت إلى الفريق سنة 2025. أعمل بدقة، بمفردي أو ضمن فريق.",
+    "b.x": "الخبرة في البرمجيات والبيانات",
+    "b.xd": "20 شهرا من التربصات، ثم عمل بدوام كامل منذ نوفمبر 2025",
+    "b.s": "الدراسة",
+    "b.s1": "شهادة مهندس، هندسة البرمجيات",
+    "b.s2": "إجازة، البيانات الضخمة وتحليل البيانات",
+    "b.l": "اللغات",
+    "b.ld": "العربية والفرنسية والإنجليزية",
     "f.t": "اطرح سؤالا واحصل على إجابة من ملفاتك",
     "f.d": "هذا هو النظام الذي أنجزته في مشروع ختم الدراسة لدى Elyadata. يقرأ النصوص والصوت والصور والفيديو ثم يجيب انطلاقا مما وجده.",
     "a.t": "جرّب بأسئلة عني",
@@ -167,17 +235,13 @@ const TEXT = {
     "l2": "التربصات",
     "l3": "الدراسة",
     "p.t": "المشاريع",
-    "m.t": "إخفاء البيانات",
-    "m.d": "أداة مفتوحة المصدر تزيل البيانات الشخصية من الملف قبل مشاركته. تعمل بالكامل على حاسوبك، وتحصل المعلومة نفسها دائما على الرمز نفسه.",
-    "m.n": "الاسم",
-    "m.e": "البريد",
-    "m.p": "الهاتف",
     "k.t": "المهارات",
     "c.t": "الشهادات",
     "c4": "British Council Aptis، الإنجليزية، 2021",
     "c5": "Certificat Voltaire، الفرنسية، 2021",
     "q.t": "هل لديك وظيفة أو مشروع بيانات للنقاش؟",
     "q.d": "راسلني بالعربية أو الفرنسية أو الإنجليزية.",
+    "li2": "عرض ملفي على LinkedIn",
     "o.n": "اسمك",
     "o.e": "بريدك الإلكتروني",
     "o.s": "الموضوع",
@@ -196,6 +260,8 @@ const UI = {
     "show": "Show the original",
     "copy": "Copy the address",
     "copied": "Address copied",
+    "dark": "Switch to dark mode",
+    "light": "Switch to light mode",
     "sending": "Sending the message.",
     "sent": "Message sent. Thank you, I will reply by email.",
     "failed": "The message was not sent. Your text is still here: try again, or write to me on WhatsApp.",
@@ -248,6 +314,30 @@ const UI = {
         "Which languages does he speak?",
         "Arabic is my native language. I speak fluent French and professional English."
       ]
+    ],
+    "rag": [
+      [
+        "How many years of experience?",
+        [
+          1,
+          2
+        ],
+        "Five years, from 2020 to 2025: first in logistics, then in retail."
+      ],
+      [
+        "Does she know Python?",
+        [
+          2
+        ],
+        "Yes. She used Python to clean stock data between 2020 and 2022."
+      ],
+      [
+        "Which languages does she speak?",
+        [
+          4
+        ],
+        "French, English and Spanish."
+      ]
     ]
   },
   "fr": {
@@ -257,6 +347,8 @@ const UI = {
     "show": "Afficher l’original",
     "copy": "Copier l’adresse",
     "copied": "Adresse copiée",
+    "dark": "Passer en mode sombre",
+    "light": "Passer en mode clair",
     "sending": "Envoi du message.",
     "sent": "Message envoyé. Merci, je vous répondrai par e-mail.",
     "failed": "Le message n’est pas parti. Votre texte est toujours là : réessayez, ou écrivez-moi sur WhatsApp.",
@@ -309,6 +401,30 @@ const UI = {
         "Quelles langues parle-t-il ?",
         "L’arabe est ma langue maternelle. Je parle couramment français et j’ai un niveau professionnel en anglais."
       ]
+    ],
+    "rag": [
+      [
+        "Combien d’années d’expérience ?",
+        [
+          1,
+          2
+        ],
+        "Cinq ans, de 2020 à 2025 : d’abord en logistique, puis dans le commerce."
+      ],
+      [
+        "Connaît-elle Python ?",
+        [
+          2
+        ],
+        "Oui. Elle a utilisé Python pour nettoyer des données de stock entre 2020 et 2022."
+      ],
+      [
+        "Quelles langues parle-t-elle ?",
+        [
+          4
+        ],
+        "Le français, l’anglais et l’espagnol."
+      ]
     ]
   },
   "ar": {
@@ -318,6 +434,8 @@ const UI = {
     "show": "عرض الأصل",
     "copy": "نسخ العنوان",
     "copied": "تم نسخ العنوان",
+    "dark": "الوضع الداكن",
+    "light": "الوضع الفاتح",
     "sending": "جار إرسال الرسالة.",
     "sent": "تم إرسال الرسالة. شكرا، سأجيبك عبر البريد.",
     "failed": "لم تُرسل الرسالة. نصك ما زال هنا: أعد المحاولة أو راسلني على WhatsApp.",
@@ -368,6 +486,30 @@ const UI = {
       [
         "ما اللغات التي يتحدثها؟",
         "العربية لغتي الأم، وأتحدث الفرنسية بطلاقة والإنجليزية بمستوى مهني."
+      ]
+    ],
+    "rag": [
+      [
+        "كم سنة من الخبرة لديها؟",
+        [
+          1,
+          2
+        ],
+        "خمس سنوات، من 2020 إلى 2025: في اللوجستيات أولا ثم في التجارة."
+      ],
+      [
+        "هل تعرف Python؟",
+        [
+          2
+        ],
+        "نعم. استعملت Python لتنظيف بيانات المخزون بين 2020 و2022."
+      ],
+      [
+        "ما اللغات التي تتحدثها؟",
+        [
+          4
+        ],
+        "الفرنسية والإنجليزية والإسبانية."
       ]
     ]
   }
