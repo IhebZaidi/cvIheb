@@ -10,7 +10,7 @@ const TEXT = {
     "x0.m": "Elyadata, nov. 2025 – aujourd’hui",
     "x1.0": "Questions-réponses sur du texte, de l’audio, des images et de la vidéo",
     "x1.1": "Llama 2, Mistral, Gemma et Qwen2 déployés avec Ollama et Hugging Face",
-    "x1.2": "Whisper pour l’audio, BLIP et Tesseract pour les images, LLaVA pour la vidéo",
+    "x1.2": "Whisper pour l’audio, BLIP et Tesseract pour les images, FFmpeg et LLaVA pour la vidéo",
     "x1.3": "FastAPI et Angular, avec Prometheus, Grafana et Jaeger pour la supervision",
     "x1.t": "Stage de fin d’études : RAG multimodal",
     "x1.m": "Elyadata, févr. – juil. 2025",
@@ -155,7 +155,7 @@ const TEXT = {
     "x0.m": "Elyadata، نوفمبر 2025 – إلى اليوم",
     "x1.0": "الإجابة عن الأسئلة انطلاقا من النصوص والصوت والصور والفيديو",
     "x1.1": "نشر Llama 2 وMistral وGemma وQwen2 عبر Ollama وHugging Face",
-    "x1.2": "Whisper للصوت، وBLIP وTesseract للصور، وLLaVA للفيديو",
+    "x1.2": "Whisper للصوت، وBLIP وTesseract للصور، وFFmpeg وLLaVA للفيديو",
     "x1.3": "FastAPI وAngular، مع Prometheus وGrafana وJaeger للمراقبة",
     "x1.t": "تربص ختم الدراسة: نظام RAG متعدد الوسائط",
     "x1.m": "Elyadata، فيفري – جويلية 2025",
@@ -320,7 +320,7 @@ const UI = {
       "Index",
       "Answer"
     ],
-    "alt": "Documents, audio, images and video are read with Whisper, BLIP, Tesseract and LLaVA, indexed with embeddings and ChromaDB, then a language model answers with LangChain, Ollama and Hugging Face.",
+    "alt": "Documents, audio, images and video are read with FFmpeg, Whisper, BLIP, Tesseract and LLaVA, indexed with embeddings and ChromaDB, then a language model answers with LangChain, Ollama and Hugging Face.",
     "qa": [
       [
         "What does he do today?",
@@ -424,7 +424,7 @@ const UI = {
       "stop": "Stop",
       "reads": "reads the text",
       "sees": "describes the picture",
-      "cut": "The video is cut into images.",
+      "cut": "cuts the video into images",
       "frames": "describes each image",
       "runs": [
         [
@@ -518,7 +518,7 @@ const UI = {
       "Indexer",
       "Répondre"
     ],
-    "alt": "Les documents, l’audio, les images et la vidéo sont lus avec Whisper, BLIP, Tesseract et LLaVA, indexés avec des embeddings et ChromaDB, puis un modèle de langage répond avec LangChain, Ollama et Hugging Face.",
+    "alt": "Les documents, l’audio, les images et la vidéo sont lus avec FFmpeg, Whisper, BLIP, Tesseract et LLaVA, indexés avec des embeddings et ChromaDB, puis un modèle de langage répond avec LangChain, Ollama et Hugging Face.",
     "qa": [
       [
         "Que fait-il aujourd’hui ?",
@@ -622,7 +622,7 @@ const UI = {
       "stop": "Arrêter",
       "reads": "lit le texte",
       "sees": "décrit l’image",
-      "cut": "La vidéo est découpée en images.",
+      "cut": "découpe la vidéo en images",
       "frames": "décrit chaque image",
       "runs": [
         [
@@ -716,7 +716,7 @@ const UI = {
       "فهرسة",
       "إجابة"
     ],
-    "alt": "تُقرأ الوثائق والصوت والصور والفيديو باستعمال Whisper وBLIP وTesseract وLLaVA، ثم تُفهرس باستعمال embeddings وChromaDB، ثم يجيب نموذج لغوي باستعمال LangChain وOllama وHugging Face.",
+    "alt": "تُقرأ الوثائق والصوت والصور والفيديو باستعمال FFmpeg وWhisper وBLIP وTesseract وLLaVA، ثم تُفهرس باستعمال embeddings وChromaDB، ثم يجيب نموذج لغوي باستعمال LangChain وOllama وHugging Face.",
     "qa": [
       [
         "ماذا يعمل اليوم؟",
@@ -820,7 +820,7 @@ const UI = {
       "stop": "إيقاف",
       "reads": "يقرأ النص",
       "sees": "يصف الصورة",
-      "cut": "يُقسَّم الفيديو إلى صور.",
+      "cut": "يقسّم الفيديو إلى صور",
       "frames": "يصف كل صورة",
       "runs": [
         [

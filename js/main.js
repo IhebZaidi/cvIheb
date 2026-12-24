@@ -154,12 +154,12 @@ function sayYears() {
 
 /* Tools used at each step: id, name, logo file. Tools without an official logo get a plain drawing. */
 const STEPS = [
-  [['whisper', 'Whisper', 'openai'], ['blip', 'BLIP', 'salesforce'], ['tesseract', 'Tesseract'], ['llava', 'LLaVA', 'llava']],
+  [['whisper', 'Whisper', 'openai'], ['blip', 'BLIP', 'salesforce'], ['tesseract', 'Tesseract'], ['ffmpeg', 'FFmpeg', 'ffmpeg'], ['llava', 'LLaVA', 'llava']],
   [['embeddings', 'Embeddings'], ['chroma', 'ChromaDB', 'chroma']],
   [['langchain', 'LangChain', 'langchain'], ['ollama', 'Ollama', 'ollama'], ['huggingface', 'Hugging Face', 'huggingface']],
 ];
 const TOOLS = new Map(STEPS.flat().map((tool) => [tool[0], tool]));
-const FILE_TOOLS = [[], ['whisper'], ['blip', 'tesseract'], ['llava']];
+const FILE_TOOLS = [[], ['whisper'], ['blip', 'tesseract'], ['ffmpeg', 'llava']];
 const PLAIN = {
   page: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
   tesseract: '<path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M8 9h8M12 9v7"/>',
@@ -195,10 +195,10 @@ function drawPipeline() {
     : { name, x: flip(84), y: 45 + i * 80, w: 168, h: 54 }));
   const outs = names.map((name, i) => {
     const tools = STEPS[i];
-    const grid = tools.length === 4 ? 2 : tools.length;
+    const grid = Math.min(3, tools.length);
     return tall
       ? { name, tools, grid, x: 180, y: [260, 475, 670][i], w: 310, h: [230, 150, 150][i] }
-      : { name, tools, grid, x: flip([388, 683, 967][i]), y: 165, w: [240, 212, 264][i], h: [246, 152, 152][i] };
+      : { name, tools, grid, x: flip([388, 683, 967][i]), y: 165, w: [264, 212, 264][i], h: [246, 152, 152][i] };
   });
   const stops = outs.map((o) => `L${o.x} ${o.y}`).join(' ');
   const path = (p) => {
@@ -220,11 +220,13 @@ function drawPipeline() {
   const step = (o, i) => {
     const last = i === outs.length - 1;
     const top = o.y - o.h / 2;
-    const cell = o.grid === 3 ? 82 : o.w / 2 - 4;
+    const cell = o.grid === 3 ? (tall ? 94 : 82) : o.w / 2 - 4;
     return `<g class="step" data-step="${i + 1}">${box(o, last ? 'last' : '')}
       <text class="${last ? 'on-sun' : ''}" style="font-size:21px" x="${o.x}" y="${top + 34}">${o.name}</text>
       ${o.tools.map(([id, label], k) => {
-    const cx = o.x + ((k % o.grid) - (o.grid - 1) / 2) * cell;
+    const first = k - (k % o.grid);
+    const inRow = Math.min(o.grid, o.tools.length - first);
+    const cx = o.x + (k - first - (inRow - 1) / 2) * cell;
     const cy = top + 52 + Math.floor(k / o.grid) * 90;
     return `<g class="tool" data-tool="${id}">${logo(id, cx - 25, cy, 50)}<text class="tools ${last ? 'on-sun' : ''}" x="${cx}" y="${cy + 68}">${label}</text></g>`;
   }).join('')}</g>`;
@@ -490,7 +492,7 @@ async function tryFile(file) {
   const passages = run.runs[file];
   const hit = file === 2 ? 0 : 1;
   const used = [...new Set(passages.map(([tool]) => tool))];
-  const job = { tesseract: run.reads, blip: run.sees, llava: run.frames };
+  const job = { tesseract: run.reads, blip: run.sees, llava: run.frames, ffmpeg: run.cut };
   const who = (id) => `<span class="by-tool">${badge(id)}<span><bdi>${id === 'page' ? run.page : TOOLS.get(id)[1]}</bdi>${job[id] ? `<small>${job[id]}</small>` : ''}</span></span>`;
   const line = ([, time, words]) => `<li><span>${time ? `<bdi class="when">${time}</bdi> ` : ''}${words}</span></li>`;
   const read = used.length > 1
@@ -499,7 +501,7 @@ async function tryFile(file) {
   $('#try-question').textContent = question;
   $('#trace').innerHTML = `
     <li><h4>${run.file}</h4><div class="body"><svg class="viz${file === 1 ? ' wave' : ''}" viewBox="${CROP[file]}" direction="ltr" aria-hidden="true">${file === 3 ? filmStrip() : filePicture(file)}</svg>
-      <p class="from">${source}</p>${file === 3 ? `<p class="from">${run.cut}</p>` : ''}${file === 1 ? `<button type="button" class="quiet" id="listen" hidden>${run.listen}</button>` : ''}</div></li>
+      <p class="from">${source}</p>${file === 3 ? who('ffmpeg') : ''}${file === 1 ? `<button type="button" class="quiet" id="listen" hidden>${run.listen}</button>` : ''}</div></li>
     <li><h4>${flow[1]}</h4><div class="body">${read}</div></li>
     <li><h4>${flow[2]}</h4><div class="body">${who('chroma')}${searchMap(file, hit, passages.length)}<p class="from">${run.near.replace('{n}', hit + 1)}</p></div></li>
     <li class="end"><h4>${flow[3]}</h4><div class="body">${who('langchain')}<div class="said" aria-live="polite"></div><p class="from">${found} ${source}</p></div></li>`;
