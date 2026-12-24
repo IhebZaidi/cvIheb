@@ -424,6 +424,8 @@ const UI = {
       "stop": "Stop",
       "reads": "reads the text",
       "sees": "describes the picture",
+      "cut": "The video is cut into images.",
+      "frames": "describes each image",
       "runs": [
         [
           [
@@ -480,7 +482,7 @@ const UI = {
           [
             "llava",
             "1:37",
-            "The red light comes on, then the machine stops."
+            "The red light is on and the machine has stopped."
           ],
           [
             "llava",
@@ -620,6 +622,8 @@ const UI = {
       "stop": "Arrêter",
       "reads": "lit le texte",
       "sees": "décrit l’image",
+      "cut": "La vidéo est découpée en images.",
+      "frames": "décrit chaque image",
       "runs": [
         [
           [
@@ -676,7 +680,7 @@ const UI = {
           [
             "llava",
             "1:37",
-            "Le voyant rouge s’allume, puis la machine s’arrête."
+            "Le voyant rouge est allumé et la machine est arrêtée."
           ],
           [
             "llava",
@@ -816,6 +820,8 @@ const UI = {
       "stop": "إيقاف",
       "reads": "يقرأ النص",
       "sees": "يصف الصورة",
+      "cut": "يُقسَّم الفيديو إلى صور.",
+      "frames": "يصف كل صورة",
       "runs": [
         [
           [
@@ -872,7 +878,7 @@ const UI = {
           [
             "llava",
             "1:37",
-            "يضيء الضوء الأحمر ثم تتوقف الآلة."
+            "الضوء الأحمر مشتعل والآلة متوقفة."
           ],
           [
             "llava",

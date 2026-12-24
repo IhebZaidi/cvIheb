@@ -410,8 +410,19 @@ function drawMulti() {
 
 /* One worked example per type of file: the file, what is read, the search, the answer */
 let trying = 0;
-const CROP = ['120 4 240 140', '30 0 430 148', '100 4 280 140', '100 0 280 146'];
+const CROP = ['120 4 240 140', '30 0 430 148', '100 4 280 140', '0 0 284 120'];
 const SPOTS = [[[46, 96], [150, 48], [204, 118]], [[52, 40], [128, 100], [206, 58]], [[82, 52], [190, 104]], [[44, 60], [156, 88], [208, 30]]];
+
+/* The video example: three images taken from the film, the useful one is framed */
+function filmStrip() {
+  const frame = (i, time, lamp, open) => `<g class="pop" style="--d:${i * 0.25}s"><g transform="translate(${8 + i * 92} 16)">
+    <rect width="84" height="72" rx="5" fill="#6da699"/><rect x="18" y="32" width="48" height="40" fill="#1c2428"/>
+    <circle cx="42" cy="${open ? 14 : 24}" r="7" fill="${lamp}"/>${open ? '<path d="M18 32L58 18" stroke="#1c2428" stroke-width="5" stroke-linecap="round"/>' : ''}
+    <circle cx="31" cy="52" r="6" fill="#fff"/><circle cx="53" cy="52" r="6" fill="#fff"/>
+    <text x="42" y="92" text-anchor="middle" font-size="14" fill="#fff">${time}</text></g></g>`;
+  return `${frame(0, '1:20', '#bfe3d6')}${frame(1, '1:37', '#e5484d')}${frame(2, '1:52', '#e5484d', true)}
+    <rect class="draw" pathLength="1" style="--d:.9s" x="96" y="12" width="92" height="80" rx="7" stroke="#ffc857" stroke-width="4"/>`;
+}
 
 function searchMap(file, hit, count) {
   const points = SPOTS[file].slice(0, count);
@@ -479,7 +490,7 @@ async function tryFile(file) {
   const passages = run.runs[file];
   const hit = file === 2 ? 0 : 1;
   const used = [...new Set(passages.map(([tool]) => tool))];
-  const job = { tesseract: run.reads, blip: run.sees };
+  const job = { tesseract: run.reads, blip: run.sees, llava: run.frames };
   const who = (id) => `<span class="by-tool">${badge(id)}<span><bdi>${id === 'page' ? run.page : TOOLS.get(id)[1]}</bdi>${job[id] ? `<small>${job[id]}</small>` : ''}</span></span>`;
   const line = ([, time, words]) => `<li><span>${time ? `<bdi class="when">${time}</bdi> ` : ''}${words}</span></li>`;
   const read = used.length > 1
@@ -487,8 +498,8 @@ async function tryFile(file) {
     : `${who(used[0])}<ol class="passages">${passages.map(line).join('')}</ol>`;
   $('#try-question').textContent = question;
   $('#trace').innerHTML = `
-    <li><h4>${run.file}</h4><div class="body"><svg class="viz${file === 1 ? ' wave' : ''}" viewBox="${CROP[file]}" direction="ltr" aria-hidden="true">${filePicture(file)}</svg>
-      <p class="from">${source}</p>${file === 1 ? `<button type="button" class="quiet" id="listen" hidden>${run.listen}</button>` : ''}</div></li>
+    <li><h4>${run.file}</h4><div class="body"><svg class="viz${file === 1 ? ' wave' : ''}" viewBox="${CROP[file]}" direction="ltr" aria-hidden="true">${file === 3 ? filmStrip() : filePicture(file)}</svg>
+      <p class="from">${source}</p>${file === 3 ? `<p class="from">${run.cut}</p>` : ''}${file === 1 ? `<button type="button" class="quiet" id="listen" hidden>${run.listen}</button>` : ''}</div></li>
     <li><h4>${flow[1]}</h4><div class="body">${read}</div></li>
     <li><h4>${flow[2]}</h4><div class="body">${who('chroma')}${searchMap(file, hit, passages.length)}<p class="from">${run.near.replace('{n}', hit + 1)}</p></div></li>
     <li class="end"><h4>${flow[3]}</h4><div class="body">${who('langchain')}<div class="said" aria-live="polite"></div><p class="from">${found} ${source}</p></div></li>`;
