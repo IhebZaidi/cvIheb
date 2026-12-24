@@ -115,8 +115,49 @@ button{font:inherit;color:inherit;cursor:pointer}
 #pipeline .tools{fill:var(--soft);font-size:14px;font-weight:350}
 #pipeline text.on-sun{fill:var(--night)}
 #pipeline .dot{fill:var(--leaf)}
+#pipeline .tile,.badge .tile{fill:#fff;stroke:#d5d8d9;stroke-width:1}
+.kind,.plain{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kind{stroke:currentColor}.plain{stroke:#123f39}
+#pipeline .kind{stroke:var(--leaf);stroke-width:2}
+#pipeline .input{cursor:pointer}
+#pipeline .input:hover .node{fill:var(--hover)}
+#pipeline .node,#pipeline .wire,#pipeline .tool{transition:stroke .3s,stroke-width .3s,opacity .3s}
+#pipeline .focus .wire{opacity:.35}
+#pipeline .focus>.dot:not(.on){opacity:0}
+#pipeline .focus .wire.on{opacity:1;stroke:var(--leaf);stroke-width:4}
+#pipeline .input.on .node,#pipeline .step.on .node{stroke:var(--leaf);stroke-width:4}
+#pipeline .step.on .last{stroke:var(--edge)}
+#pipeline .tool.off{opacity:.3}
 .quiet{border:1px solid var(--edge);background:none;min-height:2.75rem;padding:.3rem 1rem;border-radius:6px;font-size:.95rem;margin-top:1.5rem}
 .quiet:hover{background:var(--tile)}
+
+/* One worked example per type of file */
+.try{margin-top:3rem}
+.try h3{font-size:1.5rem}
+.try .chips button{display:inline-flex;align-items:center;gap:.6rem}
+.try .chips .kind{width:1.35rem;height:1.35rem}
+.try .asked{color:var(--ink);font-size:1.2rem;min-height:1.65em}
+.trace{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.trace>li{padding:1.1rem;border-radius:8px;background:var(--tile);opacity:.45;transition:opacity .4s}
+.trace>li.on{opacity:1}
+.trace>li:not(.on) .body{visibility:hidden}
+.trace .end{background:var(--deep);color:#fff}
+.trace h4{font-size:1.1rem}
+.trace .viz{margin:.8rem 0 0;border-radius:6px;background:var(--green)}
+.trace .wave text{font-size:26px}
+.trace .from{margin-top:.6rem;font-size:.92rem}
+.trace .end .from{color:#b5d3cb}
+.trace .quiet{margin-top:.8rem}
+.by-tool{display:flex;align-items:center;gap:.6rem;margin-top:.8rem;font-size:.95rem;font-weight:500}
+.by-tool small{display:block;font-size:.85rem;font-weight:350;color:var(--soft)}
+.badge{flex:none;width:2.4rem;height:2.4rem}
+.passages{list-style:none;counter-reset:p var(--from,0);margin:.5rem 0 0;padding:0;font-size:.95rem;line-height:1.45}
+.passages li{counter-increment:p;display:grid;grid-template-columns:1.1rem minmax(0,1fr);gap:.4rem;padding:.35rem .5rem;border-radius:4px;transition:background .4s,color .4s}
+.passages li::before{content:counter(p);font-weight:500}
+.passages .found{background:var(--sun);color:var(--night)}
+.passages .heard-now{box-shadow:inset 0 0 0 2px var(--leaf)}
+.when{font-weight:500}
+.said{margin-top:.8rem;font-size:1.15rem;line-height:1.5;min-height:4.5em}
 
 .ask{margin-top:3.5rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 3rem}
 .ask h3{font-size:1.5rem}
@@ -278,6 +319,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:disabled{opacity:.6;cursor:wait}
 .contact #status{margin:0;min-height:1.7em;color:#fff}
 
+@media (max-width:1080px){.trace{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.trace{grid-template-columns:minmax(0,1fr)}.said{min-height:3em}}
 @media (max-width:860px){
   .flow{margin-top:4rem}
   .group{margin-top:3rem}

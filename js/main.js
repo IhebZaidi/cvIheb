@@ -125,6 +125,7 @@ function setLang(next) {
   drawPipeline();
   drawQuestions();
   drawRag();
+  drawTry();
   drawMulti();
   drawShop();
   drawRide();
@@ -151,42 +152,109 @@ function sayYears() {
   $('#years').textContent = new Intl.ListFormat(locale, { type: 'conjunction' }).format(parts.map(([n, u]) => say(n, u)));
 }
 
+/* Tools used at each step: id, name, logo file. Tools without an official logo get a plain drawing. */
+const STEPS = [
+  [['whisper', 'Whisper', 'openai'], ['blip', 'BLIP', 'salesforce'], ['tesseract', 'Tesseract'], ['llava', 'LLaVA', 'llava']],
+  [['embeddings', 'Embeddings'], ['chroma', 'ChromaDB', 'chroma']],
+  [['langchain', 'LangChain', 'langchain'], ['ollama', 'Ollama', 'ollama'], ['huggingface', 'Hugging Face', 'huggingface']],
+];
+const TOOLS = new Map(STEPS.flat().map((tool) => [tool[0], tool]));
+const FILE_TOOLS = [[], ['whisper'], ['blip', 'tesseract'], ['llava']];
+const PLAIN = {
+  page: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+  tesseract: '<path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M8 9h8M12 9v7"/>',
+  embeddings: '<circle cx="6" cy="7" r="2"/><circle cx="17" cy="5" r="2"/><circle cx="12" cy="13" r="2"/><circle cx="19" cy="17" r="2"/><circle cx="6" cy="19" r="2"/>',
+};
+const KINDS = [
+  PLAIN.page,
+  '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>',
+  '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
+  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+];
+
+/* The same logo tile is used inside the diagram and in the cards */
+function logo(id, x, y, size) {
+  const file = TOOLS.get(id)?.[2];
+  const pad = size * 0.18;
+  const inner = size - pad * 2;
+  return `<g transform="translate(${x} ${y})"><rect class="tile" width="${size}" height="${size}" rx="${size * 0.2}"/>${file
+    ? `<image href="assets/logos/${file}.svg" x="${pad}" y="${pad}" width="${inner}" height="${inner}"/>`
+    : `<g class="plain" transform="translate(${pad} ${pad}) scale(${inner / 24})">${PLAIN[id]}</g>`}</g>`;
+}
+const badge = (id) => `<svg class="badge" viewBox="-1 -1 46 46" aria-hidden="true">${logo(id, 0, 0, 44)}</svg>`;
+
 /* Pipeline: files travel through each step and come out as an answer */
 function drawPipeline() {
-  const [inputs, ...steps] = UI[lang].flow;
+  const [inputs, ...names] = UI[lang].flow;
   const tall = narrow.matches;
   const W = tall ? 360 : 1100;
-  const H = tall ? 630 : 300;
+  const H = tall ? 760 : 330;
   const flip = (x) => (!tall && root.dir === 'rtl' ? W - x : x);
   const ins = inputs.map((name, i) => (tall
-    ? { name, x: 47 + i * 88.6, y: 24, w: 82, h: 44 }
-    : { name, x: flip(80), y: 42 + i * 72, w: 150, h: 48 }));
-  const outs = steps.map(([name, tools], i) => (tall
-    ? { name, tools, x: 180, y: 205 + i * 180, w: 230, h: 116 }
-    : { name, tools, x: flip(420 + i * 285), y: 150, w: 200, h: 130 }));
+    ? { name, x: 46 + i * 89.3, y: 34, w: 84, h: 64 }
+    : { name, x: flip(84), y: 45 + i * 80, w: 168, h: 54 }));
+  const outs = names.map((name, i) => {
+    const tools = STEPS[i];
+    const grid = tools.length === 4 ? 2 : tools.length;
+    return tall
+      ? { name, tools, grid, x: 180, y: [260, 475, 670][i], w: 310, h: [230, 150, 150][i] }
+      : { name, tools, grid, x: flip([388, 683, 967][i]), y: 165, w: [240, 212, 264][i], h: [246, 152, 152][i] };
+  });
   const stops = outs.map((o) => `L${o.x} ${o.y}`).join(' ');
   const path = (p) => {
     const a = outs[0];
     return tall
-      ? `M${p.x} ${p.y} C${p.x} 110 ${a.x} 70 ${a.x} ${a.y} ${stops}`
-      : `M${p.x} ${p.y} C${flip(280)} ${p.y} ${flip(230)} ${a.y} ${a.x} ${a.y} ${stops}`;
+      ? `M${p.x} ${p.y} C${p.x} 125 ${a.x} 80 ${a.x} ${a.y} ${stops}`
+      : `M${p.x} ${p.y} C${flip(262)} ${p.y} ${flip(212)} ${a.y} ${a.x} ${a.y} ${stops}`;
   };
   const box = (n, cls = '') => `<rect class="node ${cls}" x="${n.x - n.w / 2}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}" rx="8"/>`;
-  const dots = ins.flatMap((p, i) => [0, 1].map((k) => `<circle class="dot" r="5" >
+  const dots = ins.flatMap((p, i) => [0, 1].map((k) => `<circle class="dot" data-file="${i}" r="5">
     <animateMotion dur="7s" begin="${-(i * 0.9 + k * 3.5)}s" repeatCount="indefinite" path="${path(p)}"/></circle>`));
-  $('#pipeline').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${UI[lang].alt}" direction="ltr">
-    ${ins.map((p) => `<path class="wire" d="${path(p)}"/>`).join('')}
+  const input = (p, i) => {
+    const iconX = tall ? p.x - 11 : flip(28) - 12;
+    const iconY = tall ? p.y - 25 : p.y - 12;
+    return `<g class="input" data-file="${i}">${box(p)}
+      <g class="kind" transform="translate(${iconX} ${iconY})">${KINDS[i]}</g>
+      <text x="${tall ? p.x : p.x + (root.dir === 'rtl' ? -17 : 17)}" y="${tall ? p.y + 22 : p.y + 6}"${tall ? ' style="font-size:13px"' : ''}>${p.name}</text></g>`;
+  };
+  const step = (o, i) => {
+    const last = i === outs.length - 1;
+    const top = o.y - o.h / 2;
+    const cell = o.grid === 3 ? 82 : o.w / 2 - 4;
+    return `<g class="step" data-step="${i + 1}">${box(o, last ? 'last' : '')}
+      <text class="${last ? 'on-sun' : ''}" style="font-size:21px" x="${o.x}" y="${top + 34}">${o.name}</text>
+      ${o.tools.map(([id, label], k) => {
+    const cx = o.x + ((k % o.grid) - (o.grid - 1) / 2) * cell;
+    const cy = top + 52 + Math.floor(k / o.grid) * 90;
+    return `<g class="tool" data-tool="${id}">${logo(id, cx - 25, cy, 50)}<text class="tools ${last ? 'on-sun' : ''}" x="${cx}" y="${cy + 68}">${label}</text></g>`;
+  }).join('')}</g>`;
+  };
+  $('#pipeline').innerHTML = `<svg viewBox="-2 0 ${W + 4} ${H}" role="img" aria-label="${UI[lang].alt}" direction="ltr">
+    ${ins.map((p, i) => `<path class="wire" data-file="${i}" d="${path(p)}"/>`).join('')}
     ${calm ? '' : dots.join('')}
     <g id="burst"></g>
-    ${ins.map((p) => `${box(p)}<text x="${p.x}" y="${p.y + 6}"${tall ? ' style="font-size:13px"' : ''}>${p.name}</text>`).join('')}
-    ${outs.map((o, i) => {
-      const c = i === outs.length - 1;
-      return `${box(o, c ? 'last' : '')}<text class="${c ? 'on-sun' : ''}" style="font-size:22px" x="${o.x}" y="${o.y - 18}">${o.name}</text>
-      ${o.tools.map((l, j) => `<text class="tools ${c ? 'on-sun' : ''}" x="${o.x}" y="${o.y + 12 + j * 21}">${l}</text>`).join('')}`;
-    }).join('')}
+    ${ins.map(input).join('')}
+    ${outs.map(step).join('')}
   </svg>`;
   routes = ins.map(path);
+  document.querySelectorAll('#pipeline .input').forEach((n) => {
+    n.onclick = () => $('#try-files').children[n.dataset.file].click();
+  });
   if (paused) $('#pipeline svg').pauseAnimations();
+  light(shownFile, shownStep);
+}
+
+/* Light up one file, the steps it has reached and the tools that read it */
+let shownFile = -1;
+let shownStep = 0;
+function light(file, step) {
+  shownFile = file;
+  shownStep = step;
+  const svg = $('#pipeline svg');
+  svg.classList.toggle('focus', file >= 0);
+  svg.querySelectorAll('[data-file]').forEach((n) => n.classList.toggle('on', Number(n.dataset.file) === file));
+  svg.querySelectorAll('.step').forEach((n) => n.classList.toggle('on', Number(n.dataset.step) <= step));
+  svg.querySelectorAll('[data-step="1"] .tool').forEach((n) => n.classList.toggle('off', file >= 0 && !FILE_TOOLS[file].includes(n.dataset.tool)));
 }
 narrow.addEventListener('change', drawPipeline);
 
@@ -340,6 +408,109 @@ function drawMulti() {
   });
 }
 
+/* One worked example per type of file: the file, what is read, the search, the answer */
+let trying = 0;
+const CROP = ['120 4 240 140', '30 0 430 148', '100 4 280 140', '100 0 280 146'];
+const SPOTS = [[[46, 96], [150, 48], [204, 118]], [[52, 40], [128, 100], [206, 58]], [[82, 52], [190, 104]], [[44, 60], [156, 88], [208, 30]]];
+
+function searchMap(file, hit, count) {
+  const points = SPOTS[file].slice(0, count);
+  const [x, y] = points[hit];
+  const q = [x - 34, y + (y > 75 ? -26 : 28)];
+  return `<svg class="viz near" viewBox="0 0 240 150" direction="ltr" aria-hidden="true">
+    <g stroke="#2c5b53"><path d="M0 37.500H240M0 75H240M0 112.500H240M60 0V150M120 0V150M180 0V150"/></g>
+    <path class="draw" pathLength="1" style="--d:.5s" d="M${q[0]} ${q[1]}L${x} ${y}" stroke="#ffc857" stroke-width="3"/>
+    ${points.map(([a, b], i) => `<g class="pop" style="--d:${i * 0.12}s"><circle cx="${a}" cy="${b}" r="14" fill="${i === hit ? '#ffc857' : '#6da699'}"/><text x="${a}" y="${b + 5}" text-anchor="middle" font-size="14" font-weight="600" fill="#1c2428">${i + 1}</text></g>`).join('')}
+    <g class="pop" style="--d:.4s"><circle cx="${q[0]}" cy="${q[1]}" r="12" fill="#fff"/><text x="${q[0]}" y="${q[1] + 5}" text-anchor="middle" font-size="14" font-weight="600" fill="#1c2428">?</text></g>
+  </svg>`;
+}
+
+/* The recording is read aloud by a voice of the visitor's own device, when it has one */
+const speech = window.speechSynthesis;
+const voice = () => speech?.getVoices().find((v) => v.lang.toLowerCase().startsWith(lang));
+function hush() {
+  speech?.cancel();
+  document.querySelectorAll('#trace .heard-now').forEach((n) => n.classList.remove('heard-now'));
+  const b = $('#listen');
+  if (b) { b.textContent = UI[lang].run.listen; b.dataset.on = ''; }
+}
+function listen() {
+  const b = $('#listen');
+  if (b.dataset.on) { hush(); return; }
+  b.dataset.on = 'yes';
+  b.textContent = UI[lang].run.stop;
+  const lines = [...document.querySelectorAll('#trace .passages li')];
+  UI[lang].run.runs[1].forEach(([, , words], i, all) => {
+    const u = new SpeechSynthesisUtterance(words);
+    u.voice = voice();
+    u.lang = u.voice.lang;
+    u.onstart = () => lines.forEach((n, k) => n.classList.toggle('heard-now', k === i));
+    if (i === all.length - 1) u.onend = () => { if (b.isConnected) hush(); };
+    speech.speak(u);
+  });
+}
+function offerVoice() {
+  const b = $('#listen');
+  if (b) b.hidden = !voice();
+}
+speech?.addEventListener?.('voiceschanged', offerVoice);
+
+function drawTry() {
+  trying += 1;
+  const again = shownFile;
+  hush();
+  $('#try').hidden = false;
+  $('#try-question').textContent = '';
+  $('#trace').replaceChildren();
+  light(-1, 0);
+  chips($('#try-files'), UI[lang].flow[0], tryFile).forEach((b, i) => {
+    b.insertAdjacentHTML('afterbegin', `<svg class="kind" viewBox="0 0 24 24" aria-hidden="true">${KINDS[i]}</svg>`);
+  });
+  if (again >= 0) $('#try-files').children[again].click();
+}
+
+async function tryFile(file) {
+  trying += 1;
+  const turn = trying;
+  const current = () => turn === trying;
+  hush();
+  const { run, flow, mm, found } = UI[lang];
+  const [, source, question, answer] = mm[file];
+  const passages = run.runs[file];
+  const hit = file === 2 ? 0 : 1;
+  const used = [...new Set(passages.map(([tool]) => tool))];
+  const job = { tesseract: run.reads, blip: run.sees };
+  const who = (id) => `<span class="by-tool">${badge(id)}<span><bdi>${id === 'page' ? run.page : TOOLS.get(id)[1]}</bdi>${job[id] ? `<small>${job[id]}</small>` : ''}</span></span>`;
+  const line = ([, time, words]) => `<li><span>${time ? `<bdi class="when">${time}</bdi> ` : ''}${words}</span></li>`;
+  const read = used.length > 1
+    ? passages.map((p, i) => `${who(p[0])}<ol class="passages" start="${i + 1}" style="--from:${i}">${line(p)}</ol>`).join('')
+    : `${who(used[0])}<ol class="passages">${passages.map(line).join('')}</ol>`;
+  $('#try-question').textContent = question;
+  $('#trace').innerHTML = `
+    <li><h4>${run.file}</h4><div class="body"><svg class="viz${file === 1 ? ' wave' : ''}" viewBox="${CROP[file]}" direction="ltr" aria-hidden="true">${filePicture(file)}</svg>
+      <p class="from">${source}</p>${file === 1 ? `<button type="button" class="quiet" id="listen" hidden>${run.listen}</button>` : ''}</div></li>
+    <li><h4>${flow[1]}</h4><div class="body">${read}</div></li>
+    <li><h4>${flow[2]}</h4><div class="body">${who('chroma')}${searchMap(file, hit, passages.length)}<p class="from">${run.near.replace('{n}', hit + 1)}</p></div></li>
+    <li class="end"><h4>${flow[3]}</h4><div class="body">${who('langchain')}<div class="said" aria-live="polite"></div><p class="from">${found} ${source}</p></div></li>`;
+  if (file === 1) { $('#listen').onclick = listen; offerVoice(); }
+  const cards = [...$('#trace').children];
+  const said = $('#trace .said');
+  const reach = (i) => {
+    light(file, i);
+    cards[i].classList.add('on');
+    cards[i].querySelectorAll('.viz').forEach((v) => { v.getBoundingClientRect(); v.classList.add('seen'); });
+    if (i === 2) document.querySelectorAll('#trace .passages li')[hit].classList.add('found');
+  };
+  if (calm) { cards.forEach((c, i) => reach(i)); said.textContent = answer; return; }
+  burst(file, 3600);
+  for (let i = 0; i < 4; i += 1) {
+    reach(i);
+    if (i < 3) await wait([1000, 1500, 1500][i]);
+    if (!current()) return;
+  }
+  type(said, answer, current);
+}
+
 /* Online shop: recordings, in French for French visitors and in English otherwise */
 const videos = ['shop', 'assistant', 'admin', 'driver'];
 function drawShop() {
@@ -421,9 +592,9 @@ function drawSalon() {
   update();
 }
 
-function burst() {
+function burst(only, time = 1100) {
   const layer = $('#burst');
-  const paths = routes.map((d) => {
+  const paths = routes.filter((_, i) => only === undefined || i === only).map((d) => {
     const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     p.setAttribute('d', d);
     return [p, p.getTotalLength()];
@@ -439,7 +610,7 @@ function burst() {
   const step = (t) => {
     let busy = false;
     dots.forEach(({ c, p: [path, length], late, side }) => {
-      const k = Math.min(1, Math.max(0, (t - start - late) / 1100));
+      const k = Math.min(1, Math.max(0, (t - start - late) / time));
       if (k < 1) busy = true; else { c.remove(); return; }
       const at = path.getPointAtLength(length * k * k * (3 - 2 * k));
       c.setAttribute('cx', at.x);
@@ -571,6 +742,9 @@ $('#mask-btn').onclick = () => { mask.classList.toggle('masked'); labelButtons()
 const once = (el, ratio, run) => new IntersectionObserver((seen, o) => {
   if (seen.some((s) => s.isIntersecting)) { o.disconnect(); run(); }
 }, { threshold: ratio }).observe(el);
+once($('#try'), 0.3, () => {
+  if (!document.querySelector('#try-files [aria-pressed=true]')) $('#try-files button').click();
+});
 once($('#ask'), 0.5, () => {
   if (!document.querySelector('#questions [aria-pressed=true]')) $('#questions button').click();
 });

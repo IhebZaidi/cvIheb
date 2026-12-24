@@ -122,6 +122,8 @@ const TEXT = {
     "b.ld": "Arabe, français et anglais",
     "f.t": "Posez une question, la réponse vient de vos propres fichiers",
     "f.d": "C’est le système que j’ai construit pour mon projet de fin d’études chez Elyadata. Il lit du texte, de l’audio, des images et de la vidéo, puis répond à partir de ce qu’il a trouvé.",
+    "x.t": "Voyez-le marcher avec chaque type de fichier",
+    "x.d": "Les fichiers sont fictifs. Le texte du panneau a vraiment été lu par Tesseract. Les autres résultats ont été écrits à l’avance.",
     "a.t": "Essayez avec des questions sur moi",
     "a.d": "J’ai écrit ces réponses à l’avance, à partir de mon CV.",
     "e.t": "Études et expérience, côte à côte",
@@ -265,6 +267,8 @@ const TEXT = {
     "b.ld": "العربية والفرنسية والإنجليزية",
     "f.t": "اطرح سؤالا واحصل على إجابة من ملفاتك",
     "f.d": "هذا هو النظام الذي أنجزته في مشروع ختم الدراسة لدى Elyadata. يقرأ النصوص والصوت والصور والفيديو ثم يجيب انطلاقا مما وجده.",
+    "x.t": "شاهده يعمل مع كل نوع من الملفات",
+    "x.d": "الملفات خيالية. نص اللافتة قرأه Tesseract فعلا. أما النتائج الأخرى فقد كُتبت مسبقا.",
     "a.t": "جرّب بأسئلة عني",
     "a.d": "كتبت هذه الإجابات مسبقا انطلاقا من سيرتي الذاتية.",
     "e.t": "الدراسة والعمل جنبا إلى جنب",
@@ -312,29 +316,11 @@ const UI = {
         "Images",
         "Video"
       ],
-      [
-        "Read",
-        [
-          "Whisper, BLIP,",
-          "Tesseract, LLaVA"
-        ]
-      ],
-      [
-        "Index",
-        [
-          "Embeddings,",
-          "ChromaDB"
-        ]
-      ],
-      [
-        "Answer",
-        [
-          "LLMs with",
-          "LangChain"
-        ]
-      ]
+      "Read",
+      "Index",
+      "Answer"
     ],
-    "alt": "Documents, audio, images and video are read, indexed, then used by a language model to answer.",
+    "alt": "Documents, audio, images and video are read with Whisper, BLIP, Tesseract and LLaVA, indexed with embeddings and ChromaDB, then a language model answers with LangChain, Ollama and Hugging Face.",
     "qa": [
       [
         "What does he do today?",
@@ -429,7 +415,81 @@ const UI = {
     ],
     "pick": "Your appointment will appear here.",
     "pickTime": "Now choose a time.",
-    "booked": "Booked: {s}, at {h}. You pay at the salon and earn 10 loyalty points."
+    "booked": "Booked: {s}, at {h}. You pay at the salon and earn 10 loyalty points.",
+    "run": {
+      "file": "The file",
+      "page": "Text of the page",
+      "near": "The question is closest to passage {n}.",
+      "listen": "Listen",
+      "stop": "Stop",
+      "reads": "reads the text",
+      "sees": "describes the picture",
+      "runs": [
+        [
+          [
+            "page",
+            "",
+            "6. Payment within 30 days."
+          ],
+          [
+            "page",
+            "",
+            "7. Delays: tell the client within 48 hours."
+          ],
+          [
+            "page",
+            "",
+            "8. One month’s notice to end the contract."
+          ]
+        ],
+        [
+          [
+            "whisper",
+            "2:08",
+            "The tests are finished."
+          ],
+          [
+            "whisper",
+            "2:14",
+            "We launch the new version in March."
+          ],
+          [
+            "whisper",
+            "2:21",
+            "We tell the customers in February."
+          ]
+        ],
+        [
+          [
+            "tesseract",
+            "",
+            "Closed on Mondays"
+          ],
+          [
+            "blip",
+            "",
+            "A sign in front of a shop"
+          ]
+        ],
+        [
+          [
+            "llava",
+            "1:20",
+            "The machine is running."
+          ],
+          [
+            "llava",
+            "1:37",
+            "The red light comes on, then the machine stops."
+          ],
+          [
+            "llava",
+            "1:52",
+            "Someone opens the cover."
+          ]
+        ]
+      ]
+    }
   },
   "fr": {
     "pause": "Mettre l’animation en pause",
@@ -452,29 +512,11 @@ const UI = {
         "Images",
         "Vidéo"
       ],
-      [
-        "Lire",
-        [
-          "Whisper, BLIP,",
-          "Tesseract, LLaVA"
-        ]
-      ],
-      [
-        "Indexer",
-        [
-          "Embeddings,",
-          "ChromaDB"
-        ]
-      ],
-      [
-        "Répondre",
-        [
-          "LLM avec",
-          "LangChain"
-        ]
-      ]
+      "Lire",
+      "Indexer",
+      "Répondre"
     ],
-    "alt": "Les documents, l’audio, les images et la vidéo sont lus, indexés, puis utilisés par un modèle de langage pour répondre.",
+    "alt": "Les documents, l’audio, les images et la vidéo sont lus avec Whisper, BLIP, Tesseract et LLaVA, indexés avec des embeddings et ChromaDB, puis un modèle de langage répond avec LangChain, Ollama et Hugging Face.",
     "qa": [
       [
         "Que fait-il aujourd’hui ?",
@@ -569,7 +611,81 @@ const UI = {
     ],
     "pick": "Votre rendez-vous s’affichera ici.",
     "pickTime": "Choisissez maintenant une heure.",
-    "booked": "Réservé : {s}, à {h}. Vous payez au salon et gagnez 10 points de fidélité."
+    "booked": "Réservé : {s}, à {h}. Vous payez au salon et gagnez 10 points de fidélité.",
+    "run": {
+      "file": "Le fichier",
+      "page": "Texte de la page",
+      "near": "La question est la plus proche du passage {n}.",
+      "listen": "Écouter",
+      "stop": "Arrêter",
+      "reads": "lit le texte",
+      "sees": "décrit l’image",
+      "runs": [
+        [
+          [
+            "page",
+            "",
+            "6. Paiement sous 30 jours."
+          ],
+          [
+            "page",
+            "",
+            "7. Retards : prévenir le client sous 48 heures."
+          ],
+          [
+            "page",
+            "",
+            "8. Un mois de préavis pour arrêter le contrat."
+          ]
+        ],
+        [
+          [
+            "whisper",
+            "2:08",
+            "Les tests sont terminés."
+          ],
+          [
+            "whisper",
+            "2:14",
+            "On lance la nouvelle version en mars."
+          ],
+          [
+            "whisper",
+            "2:21",
+            "On prévient les clients en février."
+          ]
+        ],
+        [
+          [
+            "tesseract",
+            "",
+            "Fermé le lundi"
+          ],
+          [
+            "blip",
+            "",
+            "Un panneau devant une boutique"
+          ]
+        ],
+        [
+          [
+            "llava",
+            "1:20",
+            "La machine fonctionne."
+          ],
+          [
+            "llava",
+            "1:37",
+            "Le voyant rouge s’allume, puis la machine s’arrête."
+          ],
+          [
+            "llava",
+            "1:52",
+            "Quelqu’un ouvre le capot."
+          ]
+        ]
+      ]
+    }
   },
   "ar": {
     "pause": "إيقاف الحركة",
@@ -592,28 +708,11 @@ const UI = {
         "صور",
         "فيديو"
       ],
-      [
-        "قراءة",
-        [
-          "Whisper, BLIP,",
-          "Tesseract, LLaVA"
-        ]
-      ],
-      [
-        "فهرسة",
-        [
-          "Embeddings,",
-          "ChromaDB"
-        ]
-      ],
-      [
-        "إجابة",
-        [
-          "LLM + LangChain"
-        ]
-      ]
+      "قراءة",
+      "فهرسة",
+      "إجابة"
     ],
-    "alt": "تُقرأ الوثائق والصوت والصور والفيديو ثم تُفهرس ويستعملها نموذج لغوي للإجابة.",
+    "alt": "تُقرأ الوثائق والصوت والصور والفيديو باستعمال Whisper وBLIP وTesseract وLLaVA، ثم تُفهرس باستعمال embeddings وChromaDB، ثم يجيب نموذج لغوي باستعمال LangChain وOllama وHugging Face.",
     "qa": [
       [
         "ماذا يعمل اليوم؟",
@@ -708,6 +807,80 @@ const UI = {
     ],
     "pick": "سيظهر موعدك هنا.",
     "pickTime": "اختر الآن وقتا.",
-    "booked": "تم الحجز: {s}، على الساعة {h}. الدفع في الصالون، وتربح 10 نقاط وفاء."
+    "booked": "تم الحجز: {s}، على الساعة {h}. الدفع في الصالون، وتربح 10 نقاط وفاء.",
+    "run": {
+      "file": "الملف",
+      "page": "نص الصفحة",
+      "near": "السؤال أقرب إلى المقطع {n}.",
+      "listen": "استمع",
+      "stop": "إيقاف",
+      "reads": "يقرأ النص",
+      "sees": "يصف الصورة",
+      "runs": [
+        [
+          [
+            "page",
+            "",
+            "6. الدفع خلال 30 يوما."
+          ],
+          [
+            "page",
+            "",
+            "7. التأخير: إعلام العميل خلال 48 ساعة."
+          ],
+          [
+            "page",
+            "",
+            "8. إشعار بشهر واحد لإنهاء العقد."
+          ]
+        ],
+        [
+          [
+            "whisper",
+            "2:08",
+            "انتهت الاختبارات."
+          ],
+          [
+            "whisper",
+            "2:14",
+            "سنطلق النسخة الجديدة في مارس."
+          ],
+          [
+            "whisper",
+            "2:21",
+            "سنعلم العملاء في فبراير."
+          ]
+        ],
+        [
+          [
+            "tesseract",
+            "",
+            "مغلق يوم الاثنين"
+          ],
+          [
+            "blip",
+            "",
+            "لافتة أمام متجر"
+          ]
+        ],
+        [
+          [
+            "llava",
+            "1:20",
+            "الآلة تعمل."
+          ],
+          [
+            "llava",
+            "1:37",
+            "يضيء الضوء الأحمر ثم تتوقف الآلة."
+          ],
+          [
+            "llava",
+            "1:52",
+            "شخص يفتح الغطاء."
+          ]
+        ]
+      ]
+    }
   }
 };
